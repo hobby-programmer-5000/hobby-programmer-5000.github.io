@@ -12,7 +12,7 @@ Live at **https://hobby-programmer-5000.github.io**
 ```
 index.html                 the page (identity block, projects, playground)
 assets/style.css           styles: light and dark themes, palette from the profile picture
-assets/app.js              EN/KO switch, theme switch, repository lists, filter
+assets/app.js              EN/KO switch, theme switch, repository lists, filter, playground tools
 data/repos.json            snapshot of public repositories (refreshed by the workflow)
 scripts/fetch-repos.mjs    builds data/repos.json from the GitHub API
 .github/workflows/pages.yml  deploys on push and once a day
@@ -36,6 +36,12 @@ Then open http://127.0.0.1:8765. Set `GITHUB_TOKEN` first if the API rate limit 
 The workflow runs `scripts/fetch-repos.mjs` before every deploy and once a day.
 Only repositories made here are listed: forks, private and archived repositories are left out.
 If the API call fails, the committed `data/repos.json` is published instead.
+
+## Playground
+
+The Playground section lists the tools from [`/tools/tools.json`](https://hobby-programmer-5000.github.io/tools/tools.json),
+published by the separate [tools](https://github.com/hobby-programmer-5000/tools) repository.
+If that file cannot be loaded, the section shows a "coming soon" box instead.
 
 ## Credits and references
 

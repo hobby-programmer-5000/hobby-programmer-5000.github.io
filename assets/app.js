@@ -23,6 +23,8 @@ const STRINGS = {
     "filter.placeholder": "Filter by name, language or topic",
     loading: "Loading repositories…",
     "pg.title": "Playground",
+    "pg.lead": "Small web tools that run right in your browser.",
+    "pg.all": "All tools →",
     "pg.soon": "Coming soon: small web tools that run right in your browser.",
     "pg.where": "They will live under <code>/tools/</code> on this site.",
     "footer.pfp": "PFP by ChatGPT (guy irl ^^)",
@@ -59,6 +61,8 @@ const STRINGS = {
     "filter.placeholder": "이름, 언어, 토픽으로 찾기",
     loading: "저장소를 불러오는 중…",
     "pg.title": "플레이그라운드",
+    "pg.lead": "브라우저에서 바로 돌아가는 작은 웹 도구들.",
+    "pg.all": "도구 전체 보기 →",
     "pg.soon": "준비 중: 브라우저에서 바로 돌아가는 작은 웹 도구들.",
     "pg.where": "이 사이트의 <code>/tools/</code> 아래에 올라갈 예정입니다.",
     "footer.pfp": "프사는 ChatGPT 작품 (실물은 남자 ^^)",
@@ -94,6 +98,7 @@ const store = {
 
 let lang = store.get("lang") || ((navigator.language || "").toLowerCase().startsWith("ko") ? "ko" : "en");
 let data = null;
+let tools = null;
 const $ = (s) => document.querySelector(s);
 const t = (k) => STRINGS[lang][k] ?? STRINGS.en[k] ?? k;
 
@@ -132,6 +137,7 @@ function applyLang() {
   $("#lang").title = t("langBtn");
   applyTheme(false);
   if (data) render();
+  if (tools) renderTools();
 }
 
 /* ---------- Theme: auto → light → dark ---------- */
@@ -215,6 +221,31 @@ function render() {
   }
 }
 
+/* ---------- Playground: tools from /tools/tools.json ---------- */
+async function loadTools() {
+  try {
+    const res = await fetch("/tools/tools.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(res.status);
+    const list = (await res.json()).tools || [];
+    if (!list.length) return; // keep the "coming soon" box
+    tools = list;
+    renderTools();
+  } catch (e) {
+    // Not published yet, or opened locally: the "coming soon" box stays.
+  }
+}
+
+function renderTools() {
+  $("#tools-list").replaceChildren(...tools.map((tool) =>
+    el("article", { class: "card" },
+      el("h3", {}, el("a", { href: `/tools/${tool.slug}/`, text: tool.name[lang] || tool.name.en })),
+      el("p", { class: "desc", text: tool.summary[lang] || tool.summary.en }),
+      el("div", { class: "meta" }, ...((tool.tags && (tool.tags[lang] || tool.tags.en)) || []).map((g) => el("span", { class: "tag", text: g }))))));
+  $("#tools-list").hidden = false;
+  $("#tools-all").hidden = false;
+  $("#tools-soon").hidden = true;
+}
+
 /* ---------- TL;DR joke ---------- */
 let toastTimer;
 function toast(msg) {
@@ -236,4 +267,5 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#filter").addEventListener("input", () => data && render());
   applyLang();
   loadRepos();
+  loadTools();
 });

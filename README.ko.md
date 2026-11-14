@@ -37,6 +37,12 @@ python -m http.server 8765
 직접 만든 저장소만 보여 줍니다. 포크, 비공개, 보관된 저장소는 뺍니다.
 API 호출이 실패하면 커밋된 `data/repos.json`을 그대로 올립니다.
 
+## 플레이그라운드
+
+플레이그라운드 칸은 별도 [tools](https://github.com/hobby-programmer-5000/tools) 리포가 올리는
+[`/tools/tools.json`](https://hobby-programmer-5000.github.io/tools/tools.json)에서 도구 목록을 읽어 보여 줍니다.
+그 파일을 불러오지 못하면 "준비 중" 칸을 대신 보여 줍니다.
+
 ## 크레딧과 참고 자료
 
 사용한 폰트·아이콘·데이터는 [CREDITS.md](CREDITS.md), 참고한 사이트와 디자인 가이드라인은 [REFERENCES.md](REFERENCES.md)에 있습니다.

@@ -256,6 +256,9 @@ h2 { margin: 0; font-size: 26px; letter-spacing: -0.01em; display: flex; align-i
 .soon-title { font-weight: 650; }
 
 .empty-state { color: var(--muted); }
+.meta .tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); }
+.all-link { margin: var(--s4) 0 0; font-weight: 650; }
+[hidden] { display: none !important; }
 
 /* ---------- Footer ---------- */
 .footer { margin-top: var(--s9); border-top: 1px solid var(--border); background: var(--surface); }
