@@ -1,0 +1,94 @@
+{
+  "user": "hobby-programmer-5000",
+  "generated": "2026-11-14T00:05:05.613Z",
+  "repos": [
+    {
+      "name": "pawzura",
+      "url": "https://github.com/hobby-programmer-5000/pawzura",
+      "description": "Original SD desktop companion and opt-in focus guardian for Windows 10/11, with local Hugging Face Qwen character design.",
+      "homepage": "",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "pushed": "2026-11-13T10:07:22Z"
+    },
+    {
+      "name": "life-os-excel-ai",
+      "url": "https://github.com/hobby-programmer-5000/life-os-excel-ai",
+      "description": "All-in-One Life OS v2.0.0 — 35 Evidence-Based Habits Excel + Harness2 AI Desktop & Mobile Bot Ecosystem (Human-AI Co-Developed)",
+      "homepage": "",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "pushed": "2026-11-11T18:19:58Z"
+    },
+    {
+      "name": "slidefill",
+      "url": "https://github.com/hobby-programmer-5000/slidefill",
+      "description": "Portable Windows app that fills a presentation template from a spreadsheet, for recurring reports",
+      "homepage": "",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "pushed": "2026-11-09T20:11:33Z"
+    },
+    {
+      "name": "pawzura-pomodoro",
+      "url": "https://github.com/hobby-programmer-5000/pawzura-pomodoro",
+      "description": "Visual Pomodoro timer with a walking tomato, bilingual controls and multi-monitor reminders",
+      "homepage": "",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "pushed": "2026-11-08T08:39:08Z"
+    },
+    {
+      "name": "tablyfern",
+      "url": "https://github.com/hobby-programmer-5000/tablyfern",
+      "description": "Local JSON and JSONL to Excel converter for Windows",
+      "homepage": "",
+      "language": "Python",
+      "stars": 2,
+      "forks": 0,
+      "topics": [],
+      "pushed": "2026-11-06T02:45:31Z"
+    },
+    {
+      "name": "google-antigravity-architecture",
+      "url": "https://github.com/hobby-programmer-5000/google-antigravity-architecture",
+      "description": "",
+      "homepage": "",
+      "language": "",
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "pushed": "2026-11-02T16:49:49Z"
+    },
+    {
+      "name": "AltmanOS-RFC-7T",
+      "url": "https://github.com/hobby-programmer-5000/AltmanOS-RFC-7T",
+      "description": "Parody RFC: sourced facts about AI's appetite for RAM, plus clearly labeled jokes. Not affiliated with OpenAI or Sam Altman.",
+      "homepage": "",
+      "language": "",
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "pushed": "2026-11-02T04:19:08Z"
+    },
+    {
+      "name": "curio-spin",
+      "url": "https://github.com/hobby-programmer-5000/curio-spin",
+      "description": "A portable slot machine that draws a random topic from your keyword list - similar topics never land side by side.",
+      "homepage": "",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "pushed": "2026-11-01T22:58:50Z"
+    }
+  ]
+}

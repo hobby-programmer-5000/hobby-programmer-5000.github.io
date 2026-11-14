@@ -1,0 +1,48 @@
+# hobby-programmer-5000.github.io
+
+[English](README.md)
+
+**HobbyProgrammer5000**(다른 이름 MemeMemeMeme, [@meme_n_chaos](https://x.com/meme_n_chaos))의 랜딩 페이지입니다.
+누구인지, 무엇을 만들었는지 보여 주고, 나중에는 `/tools/` 아래에 작은 웹 도구 플레이그라운드가 생깁니다.
+
+주소: **https://hobby-programmer-5000.github.io**
+
+## 구성
+
+```
+index.html                 페이지 (소개, 프로젝트, 플레이그라운드)
+assets/style.css           스타일: 밝은/어두운 테마, 프로필 사진에서 뽑은 색
+assets/app.js              한/영 전환, 테마 전환, 저장소 목록, 검색
+data/repos.json            공개 저장소 스냅숏 (워크플로가 갱신)
+scripts/fetch-repos.mjs    GitHub API로 data/repos.json을 만듦
+.github/workflows/pages.yml  push할 때와 하루 한 번 배포
+REFERENCES.md              참고한 사이트와 디자인 문서
+CREDITS.md                 사용한 폰트, 아이콘, 데이터와 라이선스
+```
+
+프레임워크와 빌드 단계가 없는 정적 파일입니다.
+
+## 로컬에서 보기
+
+```bash
+node scripts/fetch-repos.mjs
+python -m http.server 8765
+```
+
+그다음 http://127.0.0.1:8765 를 엽니다. API 호출 제한에 걸리면 `GITHUB_TOKEN`을 먼저 설정합니다.
+
+## 저장소 목록 갱신
+
+워크플로가 배포할 때마다, 그리고 하루 한 번 `scripts/fetch-repos.mjs`를 실행합니다.
+직접 만든 저장소만 보여 줍니다. 포크, 비공개, 보관된 저장소는 뺍니다.
+API 호출이 실패하면 커밋된 `data/repos.json`을 그대로 올립니다.
+
+## 크레딧과 참고 자료
+
+사용한 폰트·아이콘·데이터는 [CREDITS.md](CREDITS.md), 참고한 사이트와 디자인 가이드라인은 [REFERENCES.md](REFERENCES.md)에 있습니다.
+
+## 라이선스
+
+코드는 [MIT 라이선스](LICENSE)입니다.
+프로필 사진, 닉네임, 소개 글은 제 아이덴티티라서 여기에 포함되지 않습니다.
+폰트·아이콘·데이터는 각자의 라이선스를 따르며 [CREDITS.md](CREDITS.md)에 적어 두었습니다.
