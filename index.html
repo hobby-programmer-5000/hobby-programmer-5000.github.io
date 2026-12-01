@@ -42,6 +42,7 @@
       <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
       <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+      <symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
     </defs>
   </svg>
 
@@ -52,6 +53,7 @@
       <a class="mark" href="./" aria-label="Home">hp<span>5000</span></a>
       <nav class="nav" aria-label="Sections">
         <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#articles" data-i18n="nav.articles">Articles</a>
         <a href="#playground" data-i18n="nav.playground">Playground</a>
       </nav>
       <div class="controls">
@@ -95,6 +97,9 @@
           <a class="btn" href="https://x.com/meme_n_chaos" rel="me noopener">
             <svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>@meme_n_chaos
           </a>
+          <a class="btn" href="articles/">
+            <svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg><span data-i18n="nav.articles">Articles</span>
+          </a>
         </div>
       </div>
     </section>
@@ -117,9 +122,25 @@
       <noscript><p class="muted">The repository list needs JavaScript. See them all on <a href="https://github.com/hobby-programmer-5000?tab=repositories">GitHub</a>.</p></noscript>
     </section>
 
+    <section id="articles" class="wrap section" aria-labelledby="articles-h">
+      <div class="section-head">
+        <h2 id="articles-h"><span class="pixel">02</span> <span data-i18n="articles.title">Articles</span></h2>
+        <p class="muted" data-i18n="articles.lead">Deep dives, data experiments, and field notes written under @hobby-programmer-5000.</p>
+      </div>
+      <div id="articles-list" class="grid" aria-live="polite" hidden></div>
+      <p id="articles-all" class="all-link" hidden><a href="articles/" data-i18n="articles.all">All articles →</a></p>
+      <div class="soon" id="articles-soon">
+        <svg class="ic ic-lg" aria-hidden="true"><use href="#i-file-text"/></svg>
+        <div>
+          <p class="soon-title" data-i18n="articles.soon">Coming soon: deep dives and data notes.</p>
+          <p class="muted" data-i18n="articles.where">They live under <code>/articles/</code> on this site.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="playground" class="wrap section" aria-labelledby="pg-h">
       <div class="section-head">
-        <h2 id="pg-h"><span class="pixel">02</span> <span data-i18n="pg.title">Playground</span></h2>
+        <h2 id="pg-h"><span class="pixel">03</span> <span data-i18n="pg.title">Playground</span></h2>
         <p class="muted" data-i18n="pg.lead">Small web tools that run right in your browser.</p>
       </div>
       <div id="tools-list" class="grid" hidden></div>

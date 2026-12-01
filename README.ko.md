@@ -10,12 +10,18 @@
 ## 구성
 
 ```
-index.html                 페이지 (소개, 프로젝트, 플레이그라운드)
+index.html                 페이지 (소개, 프로젝트, 아티클, 플레이그라운드)
+articles/index.html        아티클 전체 목록 (실시간 검색 · 태그 필터)
+articles/posts/<slug>/     저장소 커밋형 아티클 원본 (meta.json, ko.md, en.md, assets/)
 assets/style.css           스타일: 밝은/어두운 테마, 프로필 사진에서 뽑은 색
-assets/app.js              한/영 전환, 테마 전환, 저장소 목록, 검색
+assets/articles.css        아티클 목록·본문 전용 스타일 (다크/라이트 대응)
+assets/app.js              한/영 전환, 테마 전환, 저장소·아티클·플레이그라운드 목록
+assets/articles-ui.js      아티클 검색·태그 필터, 읽기 진행률, 차트 확대, 한/영 전환
 data/repos.json            공개 저장소 스냅숏 (워크플로가 갱신)
+data/articles.json         작성자 발행 아티클 목록 (워크플로가 갱신)
 scripts/fetch-repos.mjs    GitHub API로 data/repos.json을 만듦
-.github/workflows/pages.yml  push할 때와 하루 한 번 배포
+scripts/build-articles.mjs 아티클 정적 페이지(/articles/<slug>/)와 data/articles.json 생성
+.github/workflows/pages.yml  push, 작성자 Issue 편집, 하루 한 번 자동 배포
 REFERENCES.md              참고한 사이트와 디자인 문서
 CREDITS.md                 사용한 폰트, 아이콘, 데이터와 라이선스
 ```
@@ -26,10 +32,18 @@ CREDITS.md                 사용한 폰트, 아이콘, 데이터와 라이선�
 
 ```bash
 node scripts/fetch-repos.mjs
+node scripts/build-articles.mjs --offline
 python -m http.server 8765
 ```
 
 그다음 http://127.0.0.1:8765 를 엽니다. API 호출 제한에 걸리면 `GITHUB_TOKEN`을 먼저 설정합니다.
+
+## 아티클 (계정 권한 발행)
+
+아티클은 `hobby-programmer-5000` 본인 계정 권한으로만 발행할 수 있는 두 경로를 지원합니다.
+
+1. **저장소 커밋형 (`articles/posts/<slug>/`)** — 차트·PDF 등 첨부 자산이 많은 장문 글용 (`meta.json`, `ko.md`, 선택 `en.md`, `assets/`).
+2. **GitHub Issue 발행 (`article` 라벨)** — 이 저장소에서 본인 계정(`OWNER`)으로 `article` 라벨을 붙여 Issue를 작성·수정하면 `.github/workflows/pages.yml`이 자동 실행되어 `/articles/<slug>/` 페이지로 올라갑니다. 제3자가 연 Issue는 자동 무시됩니다. 선택적으로 본문 상단 프런트매터(`slug`, `title_en`, `summary`, `summary_en`, `tags`, `date`)와 `<!-- en -->` 구분자를 쓸 수 있습니다.
 
 ## 저장소 목록 갱신
 

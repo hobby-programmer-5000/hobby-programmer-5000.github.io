@@ -18,7 +18,7 @@ The SVG paths are copied into `index.html`.
 
 | Icons | Source | License |
 |---|---|---|
-| star, git-fork, languages, map-pin, sparkles | [Lucide](https://lucide.dev) (lucide-static 1.72.0) | ISC, below |
+| star, git-fork, languages, map-pin, sparkles, file-text, calendar, clock, download, list, shield-check | [Lucide](https://lucide.dev) (lucide-static 1.72.0) | ISC, below |
 | external-link, search, sun, moon, monitor | Lucide, derived from [Feather](https://github.com/feathericons/feather) | MIT, below |
 | GitHub and X marks | [Simple Icons](https://simpleicons.org) 16.37.0 | CC0-1.0 for the SVG data. The marks are trademarks of GitHub, Inc. and X Corp., used only as links to this person's profiles, as their brand guidelines allow (see REFERENCES.md). |
 

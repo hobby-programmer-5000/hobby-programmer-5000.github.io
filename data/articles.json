@@ -1,0 +1,44 @@
+{
+  "user": "hobby-programmer-5000",
+  "generated": "2026-12-01T08:56:01.207Z",
+  "articles": [
+    {
+      "slug": "jin-ramen-mild",
+      "source": "repo",
+      "author": "hobby-programmer-5000",
+      "published": "2026-12-01",
+      "updated": "2026-12-01",
+      "title": {
+        "ko": "진라면 순한맛 두 봉지의 배신: 팜유, 캡사이신, 그리고 유튜브 댓글 3,643건의 반전",
+        "en": "Two Packs of Jin Ramen Mild: Palm Oil, Capsaicin, and a Surprise in 3,643 YouTube Comments"
+      },
+      "summary": {
+        "ko": "설렁탕도 잘 먹는데 왜 유독 진라면 순한맛 두 봉지를 먹으면 느끼할까? 논문 21편, CAPKO HPLC 실측치, 유튜브 댓글 3,643건으로 직접 검증해 봤다.",
+        "en": "Why does a double pack of mild Korean red-broth instant noodles feel unexpectedly greasy? Checked against 21 peer-reviewed papers, HPLC capsaicinoid data, and 3,643 YouTube comments."
+      },
+      "tags": {
+        "ko": [
+          "데이터 분석",
+          "라면",
+          "식품과학",
+          "유튜브 API"
+        ],
+        "en": [
+          "data-analysis",
+          "ramyeon",
+          "food-science",
+          "youtube-api"
+        ]
+      },
+      "langs": [
+        "ko",
+        "en"
+      ],
+      "readingTimeMin": {
+        "ko": 9,
+        "en": 9
+      },
+      "url": "articles/jin-ramen-mild/"
+    }
+  ]
+}

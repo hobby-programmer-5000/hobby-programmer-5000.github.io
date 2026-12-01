@@ -1,0 +1,529 @@
+/* Shared styles for /articles/ catalog and individual article pages.
+   Extends assets/style.css with the exact same Violet Night / Light palette,
+   4px spacing scale, WCAG 2.2 AA contrast, and 44px hit targets. */
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+body > main {
+  flex: 1 0 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.wrap-narrow {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 var(--s4);
+}
+@media (min-width: 640px) {
+  .wrap-narrow { padding: 0 var(--s5); }
+}
+
+.crumb {
+  font-family: var(--pixel);
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.crumb:hover { color: var(--text); }
+
+/* Subtle reading progress line on article pages */
+.read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 25;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--pink), var(--accent));
+  pointer-events: none;
+}
+
+/* Catalog page head (matches /tools/ subpage convention) */
+.page-head {
+  padding-top: var(--s7);
+  padding-bottom: var(--s5);
+}
+.page-head h1 {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+.page-head p.lead {
+  margin: var(--s3) 0 0;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+/* Filter + tag bar */
+.catalog-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin-bottom: var(--s5);
+}
+.catalog-controls .filter {
+  margin-bottom: 0;
+}
+.tag-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.tag-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 12px;
+  font: 600 13px/1 var(--font);
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color .12s ease, color .12s ease, background-color .12s ease;
+}
+.tag-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.tag-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+/* Article cards (landing + catalog) */
+.card-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  font-family: var(--pixel);
+  font-size: 11px;
+  color: var(--muted);
+}
+.badge-pixel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--pixel);
+  font-size: 11px;
+  line-height: 1.2;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--accent);
+}
+.badge-owner {
+  color: var(--pink);
+}
+
+/* Publishing note on catalog */
+.publish-note {
+  margin-top: var(--s7);
+  padding: var(--s4) var(--s5);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  color: var(--muted);
+}
+.publish-note strong {
+  color: var(--text);
+}
+.publish-note p {
+  margin: 0;
+}
+.publish-note p + p {
+  margin-top: var(--s2);
+}
+
+/* ---------- Article Reader ---------- */
+.article-shell {
+  padding-top: var(--s7);
+  padding-bottom: var(--s6);
+}
+.article-header {
+  padding-bottom: var(--s5);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--s6);
+}
+.article-header h1 {
+  margin: var(--s2) 0 0;
+  font-size: clamp(26px, 4.8vw, 38px);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  word-break: keep-all;
+}
+.article-summary {
+  margin: var(--s4) 0 0;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.article-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s4);
+  margin-top: var(--s5);
+  font-size: 14px;
+  color: var(--muted);
+}
+.author-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  color: var(--text);
+  font-weight: 650;
+  text-decoration: none;
+}
+.author-pill img {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+.article-byline .meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.article-byline .ic {
+  width: 15px;
+  height: 15px;
+}
+
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s4);
+}
+.article-tags .tag {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+/* Resource bar (PDFs, GitHub repo, Zenodo, Issue link) */
+.resource-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s5);
+  padding: var(--s4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.resource-bar-label {
+  flex: 1 0 100%;
+  margin: 0 0 var(--s1);
+  font-family: var(--pixel);
+  font-size: 11px;
+  color: var(--pink);
+}
+.btn-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 var(--s3);
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color .12s ease, transform .12s ease, box-shadow .12s ease;
+}
+.btn-sm:hover {
+  border-color: var(--accent);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--shadow);
+  text-decoration: none;
+}
+.btn-sm .ic { width: 15px; height: 15px; }
+.btn-sm.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+/* Language notice banner when single-language only */
+.lang-notice {
+  margin-bottom: var(--s5);
+  padding: var(--s3) var(--s4);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--yellow);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Collapsible Table of Contents */
+.toc-box {
+  margin-bottom: var(--s6);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--s3) var(--s4);
+}
+.toc-box summary {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-family: var(--pixel);
+  font-size: 13px;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+  min-height: 36px;
+}
+.toc-box summary::-webkit-details-marker { display: none; }
+.toc-box ol {
+  margin: var(--s3) 0 var(--s1);
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+.toc-box a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.toc-box a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* ---------- Prose Typography ---------- */
+.prose {
+  font-size: 16.5px;
+  line-height: 1.82;
+  color: var(--text);
+  word-break: keep-all;
+  min-width: 0;
+}
+.prose a {
+  overflow-wrap: anywhere;
+}
+.prose[lang="en"] {
+  word-break: normal;
+  line-height: 1.75;
+}
+.prose > :first-child { margin-top: 0; }
+
+.prose h2 {
+  display: block;
+  margin: var(--s8) 0 var(--s3);
+  padding-bottom: var(--s2);
+  border-bottom: 1px solid var(--border);
+  font-size: clamp(20px, 3vw, 24px);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  font-weight: 800;
+  scroll-margin-top: 78px;
+}
+.prose h3 {
+  margin: var(--s6) 0 var(--s2);
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 750;
+  color: var(--accent);
+  scroll-margin-top: 78px;
+}
+.prose p {
+  margin: 0 0 var(--s4);
+}
+.prose strong {
+  color: var(--text);
+  font-weight: 700;
+}
+.prose ul, .prose ol {
+  margin: 0 0 var(--s4);
+  padding-left: 22px;
+}
+.prose li {
+  margin-bottom: var(--s2);
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: var(--s6) 0;
+}
+.prose blockquote {
+  margin: var(--s5) 0;
+  padding: var(--s4) var(--s5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.72;
+}
+.prose blockquote p:last-child { margin-bottom: 0; }
+
+.prose pre {
+  margin: var(--s5) 0;
+  padding: var(--s4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.prose pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
+
+/* Responsive Data Tables */
+.table-wrap {
+  margin: var(--s5) 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.5;
+  min-width: 560px;
+}
+.prose th {
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+  padding: 10px 10px;
+  border-bottom: 2px solid var(--border);
+  text-align: center;
+  white-space: nowrap;
+}
+.prose th:first-child { text-align: left; }
+.prose td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  color: var(--text);
+}
+.prose td:first-child {
+  text-align: left;
+  white-space: nowrap;
+}
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose tbody tr:hover td { background: var(--surface-2); }
+
+/* Figures with white canvas framing so matplotlib charts stay crisp in dark mode */
+.prose figure {
+  margin: var(--s6) 0;
+  padding: var(--s3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+.prose figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: zoom-in;
+}
+.prose figcaption {
+  margin-top: var(--s3);
+  padding: 0 var(--s1);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* References section (hanging indent) */
+.prose .refs-section ul {
+  list-style: none;
+  padding-left: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.prose .refs-section li {
+  padding-left: 22px;
+  text-indent: -22px;
+  margin-bottom: var(--s2);
+  overflow-wrap: anywhere;
+}
+
+/* Bottom navigation */
+.article-foot-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-top: var(--s7);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--border);
+}
+
+/* Lightbox dialog for figures */
+.img-dialog {
+  max-width: min(96vw, 1180px);
+  max-height: 92vh;
+  padding: var(--s3);
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--text);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--shadow);
+}
+.img-dialog::backdrop {
+  background: rgb(15 10 26 / .82);
+  backdrop-filter: blur(4px);
+}
+.img-dialog img {
+  display: block;
+  max-width: 100%;
+  max-height: 78vh;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 6px;
+}
+.img-dialog-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-top: var(--s3);
+  font-size: 13px;
+  color: var(--muted);
+}

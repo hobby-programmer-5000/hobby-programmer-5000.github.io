@@ -7,6 +7,7 @@ const STRINGS = {
   en: {
     skip: "Skip to projects",
     "nav.projects": "Projects",
+    "nav.articles": "Articles",
     "nav.playground": "Playground",
     kicker: "hello, world — it's me",
     aka: "a.k.a.",
@@ -22,6 +23,12 @@ const STRINGS = {
     "filter.label": "Filter repositories",
     "filter.placeholder": "Filter by name, language or topic",
     loading: "Loading repositories…",
+    "articles.title": "Articles",
+    "articles.lead": "Deep dives, data experiments, and field notes written under @hobby-programmer-5000.",
+    "articles.all": "All articles →",
+    "articles.soon": "Coming soon: deep dives and data notes.",
+    "articles.where": "They live under <code>/articles/</code> on this site.",
+    "articles.minRead": "min read",
     "pg.title": "Playground",
     "pg.lead": "Small web tools that run right in your browser.",
     "pg.all": "All tools →",
@@ -45,6 +52,7 @@ const STRINGS = {
   ko: {
     skip: "프로젝트로 건너뛰기",
     "nav.projects": "프로젝트",
+    "nav.articles": "아티클",
     "nav.playground": "플레이그라운드",
     kicker: "hello, world — 나야",
     aka: "다른 이름",
@@ -60,6 +68,12 @@ const STRINGS = {
     "filter.label": "저장소 걸러 보기",
     "filter.placeholder": "이름, 언어, 토픽으로 찾기",
     loading: "저장소를 불러오는 중…",
+    "articles.title": "아티클",
+    "articles.lead": "직접 파고든 실험, 데이터 분석, 잡학 기록. @hobby-programmer-5000 계정 권한으로만 올라갑니다.",
+    "articles.all": "아티클 전체 보기 →",
+    "articles.soon": "준비 중: 직접 파고든 실험과 데이터 기록.",
+    "articles.where": "이 사이트의 <code>/articles/</code> 아래에 올라갑니다.",
+    "articles.minRead": "분 읽기",
     "pg.title": "플레이그라운드",
     "pg.lead": "브라우저에서 바로 돌아가는 작은 웹 도구들.",
     "pg.all": "도구 전체 보기 →",
@@ -98,6 +112,7 @@ const store = {
 
 let lang = store.get("lang") || ((navigator.language || "").toLowerCase().startsWith("ko") ? "ko" : "en");
 let data = null;
+let articles = null;
 let tools = null;
 const $ = (s) => document.querySelector(s);
 const t = (k) => STRINGS[lang][k] ?? STRINGS.en[k] ?? k;
@@ -137,6 +152,7 @@ function applyLang() {
   $("#lang").title = t("langBtn");
   applyTheme(false);
   if (data) render();
+  if (articles) renderArticles();
   if (tools) renderTools();
 }
 
@@ -221,6 +237,50 @@ function render() {
   }
 }
 
+/* ---------- Articles: from data/articles.json ---------- */
+async function loadArticles() {
+  try {
+    const res = await fetch("data/articles.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(res.status);
+    const list = (await res.json()).articles || [];
+    if (!list.length) return;
+    articles = list;
+    renderArticles();
+  } catch (e) {
+    // Keep the "coming soon" box when articles.json is unavailable.
+  }
+}
+
+function renderArticles() {
+  const fmtDate = (iso) => {
+    if (!iso) return "";
+    const d = new Date(iso + (iso.length === 10 ? "T00:00:00Z" : ""));
+    return d.toLocaleDateString(lang === "ko" ? "ko-KR" : "en-US", {
+      year: "numeric", month: "short", day: "numeric", timeZone: "UTC",
+    });
+  };
+  const recent = articles.slice(0, 6);
+  $("#articles-list").replaceChildren(...recent.map((a) => {
+    const title = a.title?.[lang] || a.title?.ko || a.title?.en || a.slug;
+    const summary = a.summary?.[lang] || a.summary?.ko || a.summary?.en || "";
+    const tags = (a.tags && (a.tags[lang] || a.tags.ko || a.tags.en)) || [];
+    const min = a.readingTimeMin?.[lang] || a.readingTimeMin?.ko || a.readingTimeMin?.en || 0;
+    const readStr = min ? (lang === "ko" ? `${min}${t("articles.minRead")}` : `${min} ${t("articles.minRead")}`) : "";
+    const langBadge = (a.langs || []).map((x) => x.toUpperCase()).join("/");
+    return el("article", { class: "card" },
+      el("div", { class: "card-kicker" },
+        el("time", { datetime: a.published, text: fmtDate(a.published) }),
+        readStr ? el("span", { text: `· ${readStr}` }) : null,
+        langBadge ? el("span", { class: "badge-pixel", text: langBadge }) : null),
+      el("h3", {}, el("a", { href: a.url || `articles/${a.slug}/`, text: title })),
+      el("p", { class: "desc", text: summary }),
+      el("div", { class: "meta" }, ...tags.slice(0, 4).map((g) => el("span", { class: "tag", text: g }))));
+  }));
+  $("#articles-list").hidden = false;
+  $("#articles-all").hidden = false;
+  $("#articles-soon").hidden = true;
+}
+
 /* ---------- Playground: tools from /tools/tools.json ---------- */
 async function loadTools() {
   try {
@@ -267,5 +327,6 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#filter").addEventListener("input", () => data && render());
   applyLang();
   loadRepos();
+  loadArticles();
   loadTools();
 });
