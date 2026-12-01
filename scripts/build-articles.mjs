@@ -385,6 +385,7 @@ async function loadLocalPosts() {
       sourceDir: dir,
       source: "repo",
       author: USER,
+      coauthors: meta.coauthors || [],
       published: meta.published,
       updated: meta.updated || meta.published,
       title: meta.title || { ko: slug, en: slug },
@@ -660,6 +661,7 @@ function renderArticlePage(article, prevArticle, nextArticle) {
             <span>@${escHtml(USER)}</span>
           </a>
           <span class="badge-pixel badge-owner"><svg class="ic" style="width:12px;height:12px" aria-hidden="true"><use href="#i-shield-check"/></svg><span data-i18n="article.ownerBadge">OWNER</span></span>
+          ${article.coauthors && article.coauthors.length ? `<span class="meta-item" data-ko="공저: ${escHtml(article.coauthors.join(", "))}" data-en="with ${escHtml(article.coauthors.join(", "))}">공저: ${escHtml(article.coauthors.join(", "))}</span>` : ""}
           <span class="meta-item"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><time id="article-date" datetime="${escHtml(article.published)}" data-iso="${escHtml(article.published)}">${escHtml(article.published)}</time></span>
           <span class="meta-item"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span id="article-readtime" data-min="${article.readingTimeMin[defaultLang] || 1}" data-min-ko="${article.readingTimeMin.ko || 1}" data-min-en="${article.readingTimeMin.en || 1}">${article.readingTimeMin[defaultLang] || 1}분 읽기</span></span>
         </div>

@@ -59,7 +59,7 @@ Feeling weighted down by two packs of Jin Ramen Mild comes down to measurable me
 
 ---
 
-> **Transparency & Data Note:** This independent essay began with a personal double-pack bowl of Jin Ramen Mild and used AI tools for literature retrieval and coding assistance. Every factual claim draws on 21 peer-reviewed papers verified via OpenAlex and Europe PMC, CAPKO HPLC measurements (Cho & Kwon, 2020), and 3,643 publicly available YouTube comments collected via the official YouTube Data API v3 with author identifiers removed during ingestion.
+> **Co-authorship & Data Note:** This independent essay began with a personal double-pack bowl of Jin Ramen Mild and was co-authored by `hobby-programmer-5000` with **Google Antigravity** (AI research co-author) for literature retrieval, Python analysis, and drafting. Every factual claim draws on 21 peer-reviewed papers verified via OpenAlex and Europe PMC, CAPKO HPLC measurements (Cho & Kwon, 2020), and 3,643 publicly available YouTube comments collected via the official YouTube Data API v3 with author identifiers removed during ingestion.
 
 ---
 
