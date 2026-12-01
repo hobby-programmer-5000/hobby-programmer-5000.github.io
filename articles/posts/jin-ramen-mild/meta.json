@@ -51,6 +51,14 @@
         "ko": "GitHub 데이터 · 코드",
         "en": "GitHub Data & Code"
       }
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.24712252",
+      "icon": "i-external",
+      "label": {
+        "ko": "Zenodo DOI (논문 아카이브)",
+        "en": "Zenodo DOI Archive"
+      }
     }
   ]
 }
