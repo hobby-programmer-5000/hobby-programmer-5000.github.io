@@ -1,7 +1,38 @@
 {
   "user": "hobby-programmer-5000",
-  "generated": "2026-12-02T17:10:57.467Z",
+  "generated": "2026-12-02T18:21:26.112Z",
   "repos": [
+    {
+      "name": "casting-atelier",
+      "url": "https://github.com/hobby-programmer-5000/casting-atelier",
+      "description": "100% local fashion pre-production casting studio (v2.2): Swatch-to-CIELAB D65, 30-model multi-division atlas (60 cuts, MST 1-10), Line-up Telemetry, Agency Brief PDF/Email/MD, & Session-RAM Casting Wall polaroid simulator. 15 DOIs, NDA-safe.",
+      "homepage": "https://hobby-programmer-5000.github.io/casting-atelier/",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "art-direction",
+        "casting-brief",
+        "ciede2000",
+        "cielab",
+        "colorimetry",
+        "fashion-casting",
+        "monk-skin-tone",
+        "pre-production"
+      ],
+      "pushed": "2026-12-02T18:21:23Z"
+    },
+    {
+      "name": "hobby-programmer-5000.github.io",
+      "url": "https://github.com/hobby-programmer-5000/hobby-programmer-5000.github.io",
+      "description": "Landing page of HobbyProgrammer5000: who I am, what I made, and a playground of small web tools",
+      "homepage": "https://hobby-programmer-5000.github.io",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed": "2026-12-02T17:11:00Z"
+    },
     {
       "name": "textured-gradient-models",
       "url": "https://github.com/hobby-programmer-5000/textured-gradient-models",
@@ -20,37 +51,6 @@
         "textured-gradients"
       ],
       "pushed": "2026-12-02T17:10:08Z"
-    },
-    {
-      "name": "casting-atelier",
-      "url": "https://github.com/hobby-programmer-5000/casting-atelier",
-      "description": "100% local fashion pre-production casting studio: swatch-to-CIELAB D65 colorimetry, Monk Skin Tone 1-10 dual bands, Show Line-up Telemetry, and agency-ready Casting Brief (PDF/Email/MD/JSON). 15 verified DOIs, NDA-safe.",
-      "homepage": "https://hobby-programmer-5000.github.io/casting-atelier/",
-      "language": "JavaScript",
-      "stars": 0,
-      "forks": 0,
-      "topics": [
-        "art-direction",
-        "casting-brief",
-        "ciede2000",
-        "cielab",
-        "colorimetry",
-        "fashion-casting",
-        "monk-skin-tone",
-        "pre-production"
-      ],
-      "pushed": "2026-12-02T17:08:23Z"
-    },
-    {
-      "name": "hobby-programmer-5000.github.io",
-      "url": "https://github.com/hobby-programmer-5000/hobby-programmer-5000.github.io",
-      "description": "Landing page of HobbyProgrammer5000: who I am, what I made, and a playground of small web tools",
-      "homepage": "https://hobby-programmer-5000.github.io",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "pushed": "2026-12-02T07:48:38Z"
     },
     {
       "name": "defensive-tds-rlvr-dpo",
