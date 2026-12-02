@@ -1,7 +1,57 @@
 {
   "user": "hobby-programmer-5000",
-  "generated": "2026-12-02T07:47:30.221Z",
+  "generated": "2026-12-02T17:10:57.467Z",
   "repos": [
+    {
+      "name": "textured-gradient-models",
+      "url": "https://github.com/hobby-programmer-5000/textured-gradient-models",
+      "description": "20 Textured Gradients x Editorial Casting Archive: CIELAB colorimetry, 15 Crossref-verified DOIs, 40 original synthetic model cuts (portrait + full-body), and bilingual (EN/KO) interactive lookbook. Inspired by @heydamir.",
+      "homepage": "https://hobby-programmer-5000.github.io/textured-gradient-models/",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "cielab",
+        "colorimetry",
+        "fashion-casting",
+        "human-ai-collaboration",
+        "lookbook",
+        "monk-skin-tone",
+        "textured-gradients"
+      ],
+      "pushed": "2026-12-02T17:10:08Z"
+    },
+    {
+      "name": "casting-atelier",
+      "url": "https://github.com/hobby-programmer-5000/casting-atelier",
+      "description": "100% local fashion pre-production casting studio: swatch-to-CIELAB D65 colorimetry, Monk Skin Tone 1-10 dual bands, Show Line-up Telemetry, and agency-ready Casting Brief (PDF/Email/MD/JSON). 15 verified DOIs, NDA-safe.",
+      "homepage": "https://hobby-programmer-5000.github.io/casting-atelier/",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "art-direction",
+        "casting-brief",
+        "ciede2000",
+        "cielab",
+        "colorimetry",
+        "fashion-casting",
+        "monk-skin-tone",
+        "pre-production"
+      ],
+      "pushed": "2026-12-02T17:08:23Z"
+    },
+    {
+      "name": "hobby-programmer-5000.github.io",
+      "url": "https://github.com/hobby-programmer-5000/hobby-programmer-5000.github.io",
+      "description": "Landing page of HobbyProgrammer5000: who I am, what I made, and a playground of small web tools",
+      "homepage": "https://hobby-programmer-5000.github.io",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed": "2026-12-02T07:48:38Z"
+    },
     {
       "name": "defensive-tds-rlvr-dpo",
       "url": "https://github.com/hobby-programmer-5000/defensive-tds-rlvr-dpo",
@@ -23,36 +73,6 @@
         "static-analysis"
       ],
       "pushed": "2026-12-02T07:44:44Z"
-    },
-    {
-      "name": "textured-gradient-models",
-      "url": "https://github.com/hobby-programmer-5000/textured-gradient-models",
-      "description": "20 Textured Gradients x Editorial Casting Archive: CIELAB colorimetry, 15 Crossref-verified DOIs, 40 original synthetic model cuts (portrait + full-body), and bilingual (EN/KO) interactive lookbook. Inspired by @heydamir.",
-      "homepage": "https://hobby-programmer-5000.github.io/textured-gradient-models/",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [
-        "cielab",
-        "colorimetry",
-        "fashion-casting",
-        "human-ai-collaboration",
-        "lookbook",
-        "monk-skin-tone",
-        "textured-gradients"
-      ],
-      "pushed": "2026-12-02T07:32:03Z"
-    },
-    {
-      "name": "hobby-programmer-5000.github.io",
-      "url": "https://github.com/hobby-programmer-5000/hobby-programmer-5000.github.io",
-      "description": "Landing page of HobbyProgrammer5000: who I am, what I made, and a playground of small web tools",
-      "homepage": "https://hobby-programmer-5000.github.io",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "pushed": "2026-12-01T09:27:02Z"
     },
     {
       "name": "korean-ramen-spiciness-study",
