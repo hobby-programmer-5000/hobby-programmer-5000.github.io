@@ -458,6 +458,15 @@ body > main {
   border-radius: 6px;
   cursor: zoom-in;
 }
+.prose figure.video-figure video {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  max-height: 76vh;
+  margin: 0 auto;
+  background: #0b0816;
+  border-radius: 6px;
+}
 .prose figcaption {
   margin-top: var(--s3);
   padding: 0 var(--s1);

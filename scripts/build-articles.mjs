@@ -230,18 +230,28 @@ function renderMarkdown(md) {
       continue;
     }
 
-    // Standalone image -> figure with figcaption
+    // Standalone image (or .mp4/.webm video) -> figure with figcaption
     const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/);
     if (imgMatch) {
       const alt = imgMatch[1];
       const src = safeUrl(imgMatch[2]);
       const cap = imgMatch[3] || alt;
-      html.push(
-        `<figure>` +
-          `<img src="${escHtml(src)}" alt="${escHtml(alt)}" loading="lazy" decoding="async">` +
-          (cap ? `<figcaption>${escHtml(cap)}</figcaption>` : "") +
-        `</figure>`
-      );
+      if (/\.(mp4|webm)(\?|#|$)/i.test(src)) {
+        const poster = src.replace(/\.(mp4|webm)(\?.*|#.*)?$/i, "_poster.jpg");
+        html.push(
+          `<figure class="video-figure">` +
+            `<video src="${escHtml(src)}" poster="${escHtml(poster)}" controls playsinline preload="metadata" aria-label="${escHtml(alt)}"></video>` +
+            (cap ? `<figcaption>${escHtml(cap)}</figcaption>` : "") +
+          `</figure>`
+        );
+      } else {
+        html.push(
+          `<figure>` +
+            `<img src="${escHtml(src)}" alt="${escHtml(alt)}" loading="lazy" decoding="async">` +
+            (cap ? `<figcaption>${escHtml(cap)}</figcaption>` : "") +
+          `</figure>`
+        );
+      }
       i++;
       continue;
     }
