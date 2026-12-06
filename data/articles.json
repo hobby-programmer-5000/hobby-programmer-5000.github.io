@@ -1,7 +1,47 @@
 {
   "user": "hobby-programmer-5000",
-  "generated": "2026-12-01T09:26:58.361Z",
+  "generated": "2026-12-06T15:24:40.397Z",
   "articles": [
+    {
+      "slug": "python-vs-csharp-rtx4090",
+      "source": "repo",
+      "author": "hobby-programmer-5000",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "title": {
+        "ko": "RTX 4090에서 붙어 본 Python vs 현대 C#: 89건 실측이 가른 진짜 경계선",
+        "en": "Python vs Modern C# on an RTX 4090: 89 Benchmarks from CPU Parsing to Transformer Training"
+      },
+      "summary": {
+        "ko": ".NET 11이 C·Rust와 맞붙을 정도면 파이토치를 C#으로 다시 짜야 할까? RunPod RTX 4090과 AMD EPYC 75F3에서 5개 트랙, 19개 종목, 89건을 체크섬 대조와 함께 직접 쟀다.",
+        "en": "If .NET 11 runs alongside C and Rust on CPU workloads, should anyone rewrite PyTorch in C#? We rented RunPod RTX 4090 / EPYC 75F3 pods for $0.32 and timed 89 runs across 19 workloads."
+      },
+      "tags": {
+        "ko": [
+          "벤치마크",
+          "Python",
+          "C#",
+          "CUDA",
+          "RTX 4090"
+        ],
+        "en": [
+          "benchmark",
+          "python",
+          "csharp",
+          "cuda",
+          "rtx4090"
+        ]
+      },
+      "langs": [
+        "ko",
+        "en"
+      ],
+      "readingTimeMin": {
+        "ko": 17,
+        "en": 12
+      },
+      "url": "articles/python-vs-csharp-rtx4090/"
+    },
     {
       "slug": "jin-ramen-mild",
       "source": "repo",

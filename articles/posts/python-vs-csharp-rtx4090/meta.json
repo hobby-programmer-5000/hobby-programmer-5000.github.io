@@ -1,0 +1,46 @@
+{
+  "slug": "python-vs-csharp-rtx4090",
+  "published": "2026-12-07",
+  "updated": "2026-12-07",
+  "coauthors": ["Google Antigravity"],
+  "title": {
+    "ko": "RTX 4090에서 붙어 본 Python vs 현대 C#: 89건 실측이 가른 진짜 경계선",
+    "en": "Python vs Modern C# on an RTX 4090: 89 Benchmarks from CPU Parsing to Transformer Training"
+  },
+  "summary": {
+    "ko": ".NET 11이 C·Rust와 맞붙을 정도면 파이토치를 C#으로 다시 짜야 할까? RunPod RTX 4090과 AMD EPYC 75F3에서 5개 트랙, 19개 종목, 89건을 체크섬 대조와 함께 직접 쟀다.",
+    "en": "If .NET 11 runs alongside C and Rust on CPU workloads, should anyone rewrite PyTorch in C#? We rented RunPod RTX 4090 / EPYC 75F3 pods for $0.32 and timed 89 runs across 19 workloads."
+  },
+  "tags": {
+    "ko": ["벤치마크", "Python", "C#", "CUDA", "RTX 4090"],
+    "en": ["benchmark", "python", "csharp", "cuda", "rtx4090"]
+  },
+  "ogImage": "assets/fig1_scoreboard_19_workloads.png",
+  "resources": [
+    {
+      "url": "https://hobby-programmer-5000.github.io/py-vs-csharp-rtx4090/",
+      "icon": "i-external",
+      "primary": true,
+      "label": {
+        "ko": "89건 인터랙티브 뷰어",
+        "en": "Interactive 89-Run Explorer"
+      }
+    },
+    {
+      "url": "https://github.com/hobby-programmer-5000/py-vs-csharp-rtx4090",
+      "icon": "i-github",
+      "label": {
+        "ko": "GitHub 코드 · 원본 JSON",
+        "en": "GitHub Code & Raw JSON"
+      }
+    },
+    {
+      "url": "https://hobby-programmer-5000.github.io/py-vs-csharp-rtx4090/docs/benchmark_research_audit.html",
+      "icon": "i-external",
+      "label": {
+        "ko": "사전 방법론 감사 보고서",
+        "en": "Pre-Run Methodology Audit"
+      }
+    }
+  ]
+}
