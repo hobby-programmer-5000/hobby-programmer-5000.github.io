@@ -1,6 +1,6 @@
 {
   "user": "hobby-programmer-5000",
-  "generated": "2026-12-06T15:24:40.397Z",
+  "generated": "2026-12-06T15:31:44.811Z",
   "articles": [
     {
       "slug": "python-vs-csharp-rtx4090",
@@ -41,6 +41,48 @@
         "en": 12
       },
       "url": "articles/python-vs-csharp-rtx4090/"
+    },
+    {
+      "slug": "gemini4-multi-agent-pilots",
+      "source": "repo",
+      "author": "hobby-programmer-5000",
+      "published": "2026-12-05",
+      "updated": "2026-12-06",
+      "title": {
+        "ko": "멀티에이전트는 언제 값을 하는가: Gemini 4 파일럿 4종, n=3 반전, 그리고 웹앱·3D 영상 실전 검증기",
+        "en": "When Multi-Agent Workflows Actually Pay Off: 4 Gemini 4 Pilots, an n=3 Reversal, and 3 Production Transfers"
+      },
+      "summary": {
+        "ko": "단일 고속 모델(Hydrogen)과 격리 감사(T2), 복원된 4단계 V-Model(T3), 계약 잠금 병렬 워커(N31-v2), 배치 30가설 SQL(H02-B5)을 모두 n=3 실 API로 대조했다. OpenAnato·threejs-physics-studio 실전 이식에 이어, RTX 4090에서 진행한 Glass Keyboard v3($7.72 API)와 오디오 직접 청취·복귀 계층을 붙인 v4까지 한계와 비용을 투명하게 정리한다.",
+        "en": "Controlled live Gemini 4 API benchmarks with n=3 variance sweeps across single Hydrogen (B1b), Clean-Room Dual-Gate (T2), restored 4-Phase V-Model (T3), contract-locked workers (N31-v2), and batched 30-hypothesis SQL (H02-B5), plus production transfers to OpenAnato, threejs-physics-studio, and RTX 4090 Blender Cycles 3D benchmarks (v3 at $7.72 API and v4 with direct audio listening and rollback depth)."
+      },
+      "tags": {
+        "ko": [
+          "멀티에이전트",
+          "Gemini 4",
+          "벤치마크",
+          "OpenAnato",
+          "Three.js",
+          "Blender"
+        ],
+        "en": [
+          "multi-agent",
+          "gemini-4",
+          "benchmark",
+          "open-anato",
+          "threejs",
+          "blender"
+        ]
+      },
+      "langs": [
+        "ko",
+        "en"
+      ],
+      "readingTimeMin": {
+        "ko": 20,
+        "en": 17
+      },
+      "url": "articles/gemini4-multi-agent-pilots/"
     },
     {
       "slug": "jin-ramen-mild",
