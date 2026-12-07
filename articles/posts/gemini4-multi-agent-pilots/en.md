@@ -85,7 +85,7 @@ On the 7,959-line single-file [Three.js Physics Studio](https://hobby-programmer
 
 ## 5. Cross-Vendor Multimodal 3D Stress Test: `Glass Keyboard` (Gemini `v1→v4.1` and Claude 5.5 Zero-Human `v5`)
 
-Beyond codebases, I tested both `T2` and the restored 4-Phase V-Model on a multimodal 3D Blender Cycles vertical video benchmark: reproducing `@MrTacticalX`'s "Glass Keyboard" (originally built with Claude Fable 5.2 + 3× Opus 5.5 in **7h 02m for $139.87** on an RTX 4090):
+Beyond codebases, I tested both `T2` and the restored 4-Phase V-Model on a multimodal 3D Blender Cycles vertical video benchmark: reproducing [`@MrTacticalX`'s X showcase](https://x.com/MrTacticalX/status/2121671659371585638) ([2-image verbatim prompt thread](https://x.com/MrTacticalX/status/2121675876177723500)) of "Glass Keyboard", originally built with Claude Fable 5.2 + 3× Opus 5.5 in **7h 02m for $139.87** on an RTX 4090:
 
 | Version | Architecture & Key Changes | Measured Spend (API / GPU) | Outcome & Lesson |
 | :--- | :--- | :---: | :--- |

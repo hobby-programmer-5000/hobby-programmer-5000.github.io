@@ -85,7 +85,7 @@
 
 ## 5. 3D·멀티모달 교차 벤더 검증: `Glass Keyboard` (Gemini `v1→v4.1` 및 Claude 5.5 무개입 `v5`)
 
-코드와 웹앱을 넘어, `@MrTacticalX`가 Claude Fable 5.2 + Opus 5.5 에이전트 3개로 **7시간 2분 · $139.87**(RTX 4090)에 제작한 Blender Cycles 세로형 3D 영상("Glass Keyboard")을 `T2`와 복원된 4단계 V-Model로 직접 재현하며 API 비용과 품질 게이트 한계를 시험했다.
+코드와 웹앱을 넘어, [`@MrTacticalX`의 X 쇼케이스](https://x.com/MrTacticalX/status/2121671659371585638)([원문 2장 프롬프트 스레드](https://x.com/MrTacticalX/status/2121675876177723500))가 Claude Fable 5.2 + Opus 5.5 에이전트 3개로 **7시간 2분 · $139.87**(RTX 4090)에 제작한 Blender Cycles 세로형 3D 영상("Glass Keyboard")을 `T2`와 복원된 4단계 V-Model로 직접 재현하며 API 비용과 품질 게이트 한계를 시험했다.
 
 | 버전 | 구조 및 주요 변경 | 실측 비용 (API / GPU) | 결과 및 핵심 교훈 |
 | :--- | :--- | :---: | :--- |
