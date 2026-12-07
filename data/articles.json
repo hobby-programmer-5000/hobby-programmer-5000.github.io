@@ -1,6 +1,6 @@
 {
   "user": "hobby-programmer-5000",
-  "generated": "2026-12-07T03:55:39.237Z",
+  "generated": "2026-12-07T03:57:49.743Z",
   "articles": [
     {
       "slug": "python-vs-csharp-rtx4090",
@@ -81,8 +81,8 @@
         "en"
       ],
       "readingTimeMin": {
-        "ko": 28,
-        "en": 24
+        "ko": 27,
+        "en": 23
       },
       "url": "articles/gemini4-multi-agent-pilots/"
     },
