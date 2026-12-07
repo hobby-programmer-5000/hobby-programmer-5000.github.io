@@ -1,7 +1,257 @@
 {
   "user": "hobby-programmer-5000",
-  "generated": "2026-12-02T18:21:26.112Z",
+  "generated": "2026-12-07T03:50:04.982Z",
   "repos": [
+    {
+      "name": "clean-room-dual-gate",
+      "url": "https://github.com/hobby-programmer-5000/clean-room-dual-gate",
+      "description": "Model-agnostic 4-Phase V-Model & Clean-Room Dual-Gate Agent Skill (v4.0) + multi-provider Claude 5.5 / Gemini 4 harness & AgX/audio probes. Verified zero-human L1 PASS.",
+      "homepage": "",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "agent-skills",
+        "blender",
+        "claude",
+        "clean-room",
+        "gemini",
+        "model-agnostic",
+        "multi-agent",
+        "v-model"
+      ],
+      "pushed": "2026-12-07T03:45:42Z"
+    },
+    {
+      "name": "perf-debug-engineering",
+      "url": "https://github.com/hobby-programmer-5000/perf-debug-engineering",
+      "description": "Standalone, model-agnostic 6-domain debugging & performance optimization agent skill with zero-dependency diagnostic probes and reproducible A/B benchmark suite",
+      "homepage": "",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "benchmark",
+        "debugging",
+        "performance-optimization",
+        "profiling"
+      ],
+      "pushed": "2026-12-07T02:27:28Z"
+    },
+    {
+      "name": "verified-research-html-loop",
+      "url": "https://github.com/hobby-programmer-5000/verified-research-html-loop",
+      "description": "Standalone, model-agnostic AI agent skill (v2.1) for cross-source deep research, evidence-ledger URL/DOI grounding, Decimal table math, multilingual AI-slop auditing, and WCAG 2.2/APCA/SVG 2/CSP3/DOCX/PDF report gates.",
+      "homepage": "",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "agent-skills",
+        "agentskills",
+        "ai-agent",
+        "citation-verification",
+        "deep-research",
+        "fact-checking",
+        "gemini",
+        "html-report",
+        "loop-engineering",
+        "svg",
+        "wcag"
+      ],
+      "pushed": "2026-12-07T00:24:16Z"
+    },
+    {
+      "name": "sandbox-build-verify-loop",
+      "url": "https://github.com/hobby-programmer-5000/sandbox-build-verify-loop",
+      "description": "Standalone, model-agnostic AI agent skill (v2.1) for bounded autonomous software building, multi-stack static/AST-security gating, anti-regression & 1-mutant debugging, and offline sandbox E2E verification.",
+      "homepage": "",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "agent-skills",
+        "agentskills",
+        "ai-agent",
+        "e2e-testing",
+        "gemini",
+        "loop-engineering",
+        "mutation-testing",
+        "rlaif",
+        "rlvr",
+        "sandbox",
+        "static-analysis"
+      ],
+      "pushed": "2026-12-07T00:24:10Z"
+    },
+    {
+      "name": "hobby-programmer-5000.github.io",
+      "url": "https://github.com/hobby-programmer-5000/hobby-programmer-5000.github.io",
+      "description": "Landing page of HobbyProgrammer5000: who I am, what I made, and a playground of small web tools",
+      "homepage": "https://hobby-programmer-5000.github.io",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed": "2026-12-06T21:31:31Z"
+    },
+    {
+      "name": "voxel-penthouse-hyperrealism-studio",
+      "url": "https://github.com/hobby-programmer-5000/voxel-penthouse-hyperrealism-studio",
+      "description": "실사 Three.js r187 + 하드웨어 WebGL2 MeshBVH 광선추적 6실 스카이 펜트하우스 & 복셀 디오라마 스튜디오 및 4종 검증 리포트",
+      "homepage": "https://hobby-programmer-5000.github.io/voxel-penthouse-hyperrealism-studio/",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "pushed": "2026-12-06T16:42:53Z"
+    },
+    {
+      "name": "py-vs-csharp-rtx4090",
+      "url": "https://github.com/hobby-programmer-5000/py-vs-csharp-rtx4090",
+      "description": "89 verified benchmarks across 19 workloads on RTX 4090 & AMD EPYC 75F3 comparing Python (NumPy, Numba, orjson, Triton, CuPy, ORT, PyTorch compile) and modern C# (.NET 11 JIT/NativeAOT, SIMD, ILGPU, ORT, TorchSharp).",
+      "homepage": "https://hobby-programmer-5000.github.io/py-vs-csharp-rtx4090/",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "benchmark",
+        "csharp",
+        "cuda",
+        "dotnet",
+        "onnxruntime",
+        "python",
+        "pytorch",
+        "rtx4090"
+      ],
+      "pushed": "2026-12-06T15:18:58Z"
+    },
+    {
+      "name": "threejs-physics-studio",
+      "url": "https://github.com/hobby-programmer-5000/threejs-physics-studio",
+      "description": "Single-file WebGL 1.0 physics & architectural lighting studio (N-body orbits, 2D wave caustics, 3D volumetric Rumford fire) + 19-source technical audit.",
+      "homepage": "https://hobby-programmer-5000.github.io/threejs-physics-studio/",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "glsl",
+        "orbital-mechanics",
+        "physics-simulation",
+        "threejs",
+        "volumetric-lighting",
+        "webgl"
+      ],
+      "pushed": "2026-12-06T14:50:51Z"
+    },
+    {
+      "name": "open-anato",
+      "url": "https://github.com/hobby-programmer-5000/open-anato",
+      "description": "Open-source 3D human anatomy, biomechanics (64-bone / 74-DOF GPU DQS + NVIDIA GEM-X mocap) & pose studio in 5 medical languages",
+      "homepage": "https://hobby-programmer-5000.github.io/open-anato/",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "3d-anatomy",
+        "anatomy",
+        "biomechanics",
+        "mocap",
+        "nvidia-gem-x",
+        "open-source",
+        "pose-studio",
+        "threejs",
+        "webgl"
+      ],
+      "pushed": "2026-12-06T14:42:23Z"
+    },
+    {
+      "name": "defensive-tds-rlvr-dpo",
+      "url": "https://github.com/hobby-programmer-5000/defensive-tds-rlvr-dpo",
+      "description": "Execution-Verified Self-Play Alignment, Harness Auditing & Zero-Tax PEFT Routing for Defensive Code Review across 50 Real GitHub Repos on an 8 GB GPU (v3.0.0, 14 Verified DOIs, MIT)",
+      "homepage": "https://doi.org/10.5281/zenodo.24739787",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "application-security",
+        "code-review",
+        "devsecops",
+        "dpo",
+        "llm-alignment",
+        "preprint",
+        "rlvr",
+        "self-play",
+        "small-language-models",
+        "static-analysis"
+      ],
+      "pushed": "2026-12-06T13:23:52Z"
+    },
+    {
+      "name": "carbon-living-science-3d",
+      "url": "https://github.com/hobby-programmer-5000/carbon-living-science-3d",
+      "description": "움직이는 과학 백과사전 & 실사 Three.js 3D 다중물리 월드 — WebGL 2.0 다중산란 PBR·평면반사 수면광학·심플렉틱 궤도·FABRIK·로렌츠 카오스 자립형 시뮬레이터 및 6종 검증 리포트",
+      "homepage": "",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "inverse-kinematics",
+        "lorenz-attractor",
+        "pbr",
+        "physics-simulation",
+        "scientific-visualization",
+        "symplectic-integrator",
+        "threejs",
+        "webgl2"
+      ],
+      "pushed": "2026-12-05T07:47:59Z"
+    },
+    {
+      "name": "qwen4-35b-a3b-ref",
+      "url": "https://github.com/hobby-programmer-5000/qwen4-35b-a3b-ref",
+      "description": "Qwen4-35B-A3B QwenCloud 7-suite empirical reference (84 calls, $0.23): Effort, Multimodal, 93.8% Cache, 755K Long-Context, Qwen4-Max showdown, Responses API tools & playable 3D/game demos. HobbyProgrammer5000 (design/review) · Antigravity (eval/impl).",
+      "homepage": "https://hobby-programmer-5000.github.io/qwen4-35b-a3b-ref/",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "github-pages",
+        "korean",
+        "llm-benchmark",
+        "long-context",
+        "moe",
+        "qwen4",
+        "qwen4-35b-a3b",
+        "qwencloud",
+        "threejs",
+        "webgl"
+      ],
+      "pushed": "2026-12-04T09:44:40Z"
+    },
+    {
+      "name": "pulse-16-studio",
+      "url": "https://github.com/hobby-programmer-5000/pulse-16-studio",
+      "description": "PULSE-16 Studio v2.5 — Zero-dependency single-file Web Audio DAW & 16–128 step groovebox with P-Locks, Scene Morph, and 48 kHz 4-stem WAV export.",
+      "homepage": "https://hobby-programmer-5000.github.io/pulse-16-studio/",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "daw",
+        "drum-machine",
+        "github-pages",
+        "groovebox",
+        "midi",
+        "sequencer",
+        "single-file-html",
+        "synthesizer",
+        "web-audio-api"
+      ],
+      "pushed": "2026-12-03T18:21:32Z"
+    },
     {
       "name": "casting-atelier",
       "url": "https://github.com/hobby-programmer-5000/casting-atelier",
@@ -23,17 +273,6 @@
       "pushed": "2026-12-02T18:21:23Z"
     },
     {
-      "name": "hobby-programmer-5000.github.io",
-      "url": "https://github.com/hobby-programmer-5000/hobby-programmer-5000.github.io",
-      "description": "Landing page of HobbyProgrammer5000: who I am, what I made, and a playground of small web tools",
-      "homepage": "https://hobby-programmer-5000.github.io",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "pushed": "2026-12-02T17:11:00Z"
-    },
-    {
       "name": "textured-gradient-models",
       "url": "https://github.com/hobby-programmer-5000/textured-gradient-models",
       "description": "20 Textured Gradients x Editorial Casting Archive: CIELAB colorimetry, 15 Crossref-verified DOIs, 40 original synthetic model cuts (portrait + full-body), and bilingual (EN/KO) interactive lookbook. Inspired by @heydamir.",
@@ -51,28 +290,6 @@
         "textured-gradients"
       ],
       "pushed": "2026-12-02T17:10:08Z"
-    },
-    {
-      "name": "defensive-tds-rlvr-dpo",
-      "url": "https://github.com/hobby-programmer-5000/defensive-tds-rlvr-dpo",
-      "description": "Execution-Verified Self-Play Preference Alignment for Defensive Code Review across 50 Real Public GitHub Repos on an 8 GB Consumer GPU (v2.0.0 Preprint, 16-Task Exec Pass@1, 14 Verified DOIs, MIT)",
-      "homepage": "https://doi.org/10.5281/zenodo.24739787",
-      "language": "Python",
-      "stars": 0,
-      "forks": 0,
-      "topics": [
-        "application-security",
-        "code-review",
-        "devsecops",
-        "dpo",
-        "llm-alignment",
-        "preprint",
-        "rlvr",
-        "self-play",
-        "small-language-models",
-        "static-analysis"
-      ],
-      "pushed": "2026-12-02T07:44:44Z"
     },
     {
       "name": "korean-ramen-spiciness-study",
@@ -126,27 +343,6 @@
       "pushed": "2026-11-30T16:33:37Z"
     },
     {
-      "name": "open-anato",
-      "url": "https://github.com/hobby-programmer-5000/open-anato",
-      "description": "Open-source 3D human anatomy, biomechanics (64-bone / 74-DOF GPU DQS + NVIDIA GEM-X mocap) & pose studio in 5 medical languages",
-      "homepage": "https://hobby-programmer-5000.github.io/open-anato/",
-      "language": "TypeScript",
-      "stars": 0,
-      "forks": 0,
-      "topics": [
-        "3d-anatomy",
-        "anatomy",
-        "biomechanics",
-        "mocap",
-        "nvidia-gem-x",
-        "open-source",
-        "pose-studio",
-        "threejs",
-        "webgl"
-      ],
-      "pushed": "2026-11-30T00:45:55Z"
-    },
-    {
       "name": "antigravity-skill-token-saver",
       "url": "https://github.com/hobby-programmer-5000/antigravity-skill-token-saver",
       "description": "Practical guide, toggleable local plugin templates, and zero-dep Python audit CLI to slash always-on Rules & Skills context token overhead in Google Antigravity (MIT)",
@@ -184,6 +380,17 @@
         "virustotal"
       ],
       "pushed": "2026-11-28T15:25:17Z"
+    },
+    {
+      "name": "leonida-hyperrealism-3d-benchmark",
+      "url": "https://github.com/hobby-programmer-5000/leonida-hyperrealism-3d-benchmark",
+      "description": "Leonida v1/v2 3D Hyper-Realism WebGL2 + Blender 5.3 + Gemini Omni 1.2 Flash 1080p V2V Benchmark, 1,117-Step Forensic Post-Mortem & V3 Reusable Workflow",
+      "homepage": "",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "pushed": "2026-11-27T17:19:10Z"
     },
     {
       "name": "the-last-light-film",

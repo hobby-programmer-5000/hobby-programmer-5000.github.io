@@ -9,29 +9,47 @@
     "en": "When Multi-Agent Workflows Actually Pay Off: 4 Gemini 4 Pilots, an n=3 Reversal, and 3 Production Transfers"
   },
   "summary": {
-    "ko": "단일 고속 모델(Hydrogen)과 격리 감사(T2), 복원된 4단계 V-Model(T3), 계약 잠금 병렬 워커(N31-v2), 배치 30가설 SQL(H02-B5)을 모두 n=3 실 API로 대조했다. OpenAnato·threejs-physics-studio 실전 이식에 이어, RTX 4090에서 진행한 Glass Keyboard v3($7.72 API), 오디오 직접 청취 v4, 그리고 무과금($0 API) 96 spp 광학·구도 보정본 v4.1까지 한계와 비용을 투명하게 정리한다.",
-    "en": "Controlled live Gemini 4 API benchmarks with n=3 variance sweeps across single Hydrogen (B1b), Clean-Room Dual-Gate (T2), restored 4-Phase V-Model (T3), contract-locked workers (N31-v2), and batched 30-hypothesis SQL (H02-B5), plus production transfers to OpenAnato, threejs-physics-studio, and RTX 4090 Blender Cycles 3D runs (v3 at $7.72 API, direct-audio v4, and a $0-API 96 spp optical polish v4.1)."
+    "ko": "단일 고속 모델(T_FAST)과 격리 감사(T2), 4단계 V-Model(T3), 계약 잠금 병렬 워커(N31-v2), 배치 30가설 SQL(H02-B5)을 n=3 실 API로 대조했다. OpenAnato·threejs-physics-studio 실전 이식에 이어 RTX 4090에서 Gemini 4(v3·v4·v4.1)와 Anthropic Claude 5.5(v5, 무개입 L1 PASS·$20.72 API) 교차 검증을 완주하고, 범용 3티어 스킬 v4.0을 공개한다.",
+    "en": "Controlled live API benchmarks with n=3 variance sweeps across single fast builders (B1b), Clean-Room Dual-Gate (T2), 4-Phase V-Model (T3), contract-locked workers (N31-v2), and batched 30-hypothesis SQL (H02-B5), plus OpenAnato, threejs-physics-studio, and cross-vendor RTX 4090 Blender Cycles runs on both Gemini 4 (v3/v4/v4.1) and Anthropic Claude 5.5 (v5 zero-human L1 PASS at $20.72 API), released as the model-agnostic clean-room-dual-gate v4.0 skill."
   },
   "tags": {
-    "ko": ["멀티에이전트", "Gemini 4", "벤치마크", "OpenAnato", "Three.js", "Blender"],
-    "en": ["multi-agent", "gemini-4", "benchmark", "open-anato", "threejs", "blender"]
+    "ko": ["멀티에이전트", "Gemini 4", "Claude 5.5", "벤치마크", "OpenAnato", "Three.js", "Blender"],
+    "en": ["multi-agent", "gemini-4", "claude-5-5", "benchmark", "open-anato", "threejs", "blender"]
   },
   "resources": [
     {
-      "url": "https://hobby-programmer-5000.github.io/open-anato/",
-      "icon": "i-external",
+      "url": "https://github.com/hobby-programmer-5000/clean-room-dual-gate",
+      "icon": "i-github",
       "primary": true,
       "label": {
-        "ko": "OpenAnato 라이브 데모",
-        "en": "OpenAnato Live Demo"
+        "ko": "clean-room-dual-gate v4.0 스킬 & 하네스 (GitHub)",
+        "en": "clean-room-dual-gate v4.0 Skill & Harness (GitHub)"
       }
     },
     {
-      "url": "https://github.com/hobby-programmer-5000/open-anato",
-      "icon": "i-github",
+      "url": "assets/glass_keyboard_v5_claude_web.mp4",
+      "icon": "i-download",
+      "download": true,
       "label": {
-        "ko": "OpenAnato GitHub 저장소",
-        "en": "OpenAnato GitHub Repo"
+        "ko": "Glass Keyboard v5 (Claude 5.5 무개입) MP4",
+        "en": "Glass Keyboard v5 (Claude 5.5 Zero-Human) MP4"
+      }
+    },
+    {
+      "url": "assets/glass_keyboard_v4_1_web.mp4",
+      "icon": "i-download",
+      "download": true,
+      "label": {
+        "ko": "Glass Keyboard v4.1 (Gemini 4 96 spp) MP4",
+        "en": "Glass Keyboard v4.1 (Gemini 4 96 spp) MP4"
+      }
+    },
+    {
+      "url": "https://hobby-programmer-5000.github.io/open-anato/",
+      "icon": "i-external",
+      "label": {
+        "ko": "OpenAnato 라이브 데모",
+        "en": "OpenAnato Live Demo"
       }
     },
     {
@@ -40,15 +58,6 @@
       "label": {
         "ko": "Three.js Physics Studio 데모",
         "en": "Three.js Physics Studio Demo"
-      }
-    },
-    {
-      "url": "assets/glass_keyboard_v4_1_web.mp4",
-      "icon": "i-download",
-      "download": true,
-      "label": {
-        "ko": "Glass Keyboard v4.1 영상 (MP4)",
-        "en": "Glass Keyboard v4.1 Video (MP4)"
       }
     }
   ]
