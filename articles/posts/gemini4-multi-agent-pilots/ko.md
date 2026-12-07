@@ -142,9 +142,9 @@ Anthropic Claude 5.5(`Opus 5.5` · `Sonnet 5.5` · `Haiku 5.5`)로 `v5`를 백�
 4. **오디오 검수는 프로바이더 능력에 맞춘 `Capability-Driven` 게이트를 쓸 것:** 네이티브 오디오를 지원하는 프로바이더(Gemini)는 실제 MP3(`type="audio"`, 28초 약 900토큰 `<$0.004`)를 직접 청취시키고, 미지원 프로바이더(Claude)는 단일 스펙트로그램 대신 음향 프로파일 + 3패널(로그 스펙트로그램·이벤트 마커 줌 파형·RMS 더킹) 진단 PNG와 독립 EBU R128 감사를 강제한다.
 5. **장시간 GPU 렌더는 채팅 에이전트 밖으로 분리하고, 클라우드 RTX 4090은 SHA-256 검증·키 삭제(`shred -u`) 후 즉시 종료할 것:** 재개 가능한 외부 스크립트(`.ps1`/`.sh`)와 클라우드 GPU(`$0.89–$0.90/hr`) 조합이 시간·비용·보안 모두에서 안전했다.
 
-## 6. 정리: 범용 3티어 아키텍처(`clean-room-dual-gate` v4.0)와 최종 결과
+## 6. 정리: 범용 3티어 듀얼 모드(`clean-room-dual-gate` v4.1)와 최종 결과
 
-특정 벤더 모델명은 몇 달이면 바뀐다. 이번 교차 검증을 끝내며 [clean-room-dual-gate](https://github.com/hobby-programmer-5000/clean-room-dual-gate) v4.0 스킬과 멀티 프로바이더 Python 하네스를 **`Hydrogen`/`Neon`/`Carbon` 대신 범용 능력 티어(`T_FAST` / `T_BUILDER` / `T_FRONTIER`)** 기준으로 완전히 일반화해 공개했다.
+특정 벤더 모델명은 몇 달이면 바뀐다. 이번 교차 검증을 끝내며 [clean-room-dual-gate](https://github.com/hobby-programmer-5000/clean-room-dual-gate) v4.1 스킬을 **`Hydrogen`/`Neon`/`Carbon` 대신 범용 능력 티어(`T_FAST` / `T_BUILDER` / `T_FRONTIER`)**로 일반화하고, 실행 시작 단계(Step 0a)에서 **구독 사용량 전용 `Usage Mode`(`$0` 추가 API · 네이티브 읽기 전용 서브에이전트 · 무의존성 CLI 프로브)**와 **종량제 자동화 `API Mode`(멀티 프로바이더 Python 하네스 · 1h/5m 캐싱 · USD 하드캡)** 중 선택해 진행하도록 분리해 공개했다.
 
 - **1–8모듈 일반 앱 (`Tier S/M/L`):** 단일 **`T_FAST`** 세션(`B1b`) + 탄탄한 로컬 테스트 (`n=3` 실측 기준 `2.8×–3.9×` 저렴하고 빠르며 통과율 동등 이상).
 - **결합도가 높은 10+ 서브시스템 코드 (`Tier XL`):** 구현 세션을 3단계로 쪼개는 `T3`(`$7.66`, 협업 세금 `44.8%`) 대신, 단일 **`T_BUILDER`/`T_FAST`** 구현 세션 + 실행형 반례·변조 프로브를 갖춘 컨텍스트 격리형 **`T_FRONTIER`** 심사관(`T2`, `$2.95`) 적용. UI/WebGL 앱은 2트랙 감사 + `1440×900`/`1180×760` 라이브 브라우저 QA 병행.
@@ -152,4 +152,4 @@ Anthropic Claude 5.5(`Opus 5.5` · `Sonnet 5.5` · `Haiku 5.5`)로 `v5`를 백�
 - **10–30+ 독립 데이터·SQL 분석 (`H02-B5`):** 배치 **`T_FAST-B5`** 팬아웃(워커당 5슬라이스) + 이중 쿼리 SHA-256 체크섬 게이트 (`n=3` 평균 `$0.2937`, 캐시 `17.2×` 개선, 3/3 `GATE PASS`).
 - **3D·영상·멀티모달 파이프라인 (`Glass Keyboard` Gemini `v3/v4/v4.1` · Claude 5.5 `v5`):** **`T_FRONTIER`** 하향식 청사진·음원 선곡 → **`T_BUILDER`** 단위 컴포넌트/조립(3D/DSP는 `T_MINI` 금지) → 외부 `1:1` 크롭·`lookdev_metrics.json`·15프레임 지글거림(`64–96 spp`)·Capability-Driven 오디오 게이트 기반 격리 **`T_FRONTIER`** L1 감사 + 복귀 계층(`L1/L2/L3`) → Phase 4 L2 인간 검수.
 
-초기 Gemini `v4` 시점에 남아 있던 숙제 대부분은 이번 교차 검증으로 닫혔다. `Glass Keyboard`는 코드 0% 복사 백지 실행 3회(`v3`·`v4`·`v5`)와 두 프론티어 벤더(`Gemini 4` · `Claude 5.5`) 교차 검증을 거쳤고, Claude 5.5 `v5`가 인간 코드 수정 없이 AgX `8/10`과 최종 `L1 PASS`(`8/8/9/8/8/8`, `mean lap_p95 41.99`, `-16.2 LUFS / -2.2 dBTP`, 손상 프레임 `0/1,680`)까지 완주했다. `OpenAnato`(커밋 `c3bcaa6`), `threejs-physics-studio`(커밋 `9792a3c`), 범용 **`clean-room-dual-gate` v4.0** 스킬·하네스 저장소도 모두 검증을 마치고 각 공개 저장소의 `main` 브랜치에 배포 완료되었다. 통계적 여백으로 남은 부분은 `Tier XL` 대조군(`T2`·`B1b`·`B3`)과 3D 파이프라인의 개별 벤더 내 동일 설정 반복 분산(`mean ± std`) 측정 정도다.
+초기 Gemini `v4` 시점에 남아 있던 숙제 대부분은 이번 교차 검증으로 닫혔다. `Glass Keyboard`는 코드 0% 복사 백지 실행 3회(`v3`·`v4`·`v5`)와 두 프론티어 벤더(`Gemini 4` · `Claude 5.5`) 교차 검증을 거쳤고, Claude 5.5 `v5`가 인간 코드 수정 없이 AgX `8/10`과 최종 `L1 PASS`(`8/8/9/8/8/8`, `mean lap_p95 41.99`, `-16.2 LUFS / -2.2 dBTP`, 손상 프레임 `0/1,680`)까지 완주했다. `OpenAnato`(커밋 `c3bcaa6`), `threejs-physics-studio`(커밋 `9792a3c`), 듀얼 모드 **`clean-room-dual-gate` v4.1** 스킬·하네스 저장소도 모두 검증을 마치고 각 공개 저장소의 `main` 브랜치에 배포 완료되었다. 통계적 여백으로 남은 부분은 `Tier XL` 대조군(`T2`·`B1b`·`B3`)과 3D 파이프라인의 개별 벤더 내 동일 설정 반복 분산(`mean ± std`) 측정 정도다.
