@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ko" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 작업이 끝나면 밴드로 알림 받기: KDE Connect로 PC 알림을 폰과 밴드에 보내기 · hp5000</title>
+  <meta name="description" content="AI 도구를 여러 개 쓰면서 진행 화면을 지켜보느라 그 시간에 할 수 있는 일을 놓치곤 했다. PC 알림을 폰을 거쳐 밴드로 보내고, Claude Code에 훅을 걸어 답이 끝나면 밴드로 알림이 오게 한 과정을 정리했다.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0f0a1a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf7ff" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://hobby-programmer-5000.github.io/articles/pc-notify-to-band/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://hobby-programmer-5000.github.io/articles/pc-notify-to-band/">
+  <meta property="og:title" content="AI 작업이 끝나면 밴드로 알림 받기: KDE Connect로 PC 알림을 폰과 밴드에 보내기">
+  <meta property="og:description" content="AI 도구를 여러 개 쓰면서 진행 화면을 지켜보느라 그 시간에 할 수 있는 일을 놓치곤 했다. PC 알림을 폰을 거쳐 밴드로 보내고, Claude Code에 훅을 걸어 답이 끝나면 밴드로 알림이 오게 한 과정을 정리했다.">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/350819703?v=4&amp;s=460">
+  <meta property="article:published_time" content="2026-12-11">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@meme_n_chaos">
+  <meta name="twitter:title" content="AI 작업이 끝나면 밴드로 알림 받기: KDE Connect로 PC 알림을 폰과 밴드에 보내기">
+  <meta name="twitter:description" content="AI 도구를 여러 개 쓰면서 진행 화면을 지켜보느라 그 시간에 할 수 있는 일을 놓치곤 했다. PC 알림을 폰을 거쳐 밴드로 보내고, Claude Code에 훅을 걸어 답이 끝나면 밴드로 알림이 오게 한 과정을 정리했다.">
+  <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/350819703?v=4&amp;s=460">
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/350819703?v=4&s=64">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/articles.css">
+  <script>
+    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script src="../../assets/articles-ui.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
+      <symbol id="i-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></symbol>
+      <symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  <a class="skip" href="#article-root" data-i18n="skip">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="mark" href="../../" aria-label="Home">hp<span>5000</span></a>
+      <a class="crumb" href="../">/articles</a>
+      <div class="controls">
+        <button class="icon-btn" id="lang" type="button" aria-label="View in English">
+          <svg class="ic" aria-hidden="true"><use href="#i-languages"/></svg><span id="lang-label">EN</span>
+        </button>
+        <button class="icon-btn" id="theme" type="button" aria-label="Theme: auto">
+          <svg class="ic" aria-hidden="true"><use href="#i-monitor" id="theme-icon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="article-root" class="wrap-narrow article-shell" data-langs="ko,en">
+    <article>
+      <header class="article-header">
+        <p class="kicker">./articles --read pc-notify-to-band</p>
+        <h1 id="article-title" data-ko="AI 작업이 끝나면 밴드로 알림 받기: KDE Connect로 PC 알림을 폰과 밴드에 보내기" data-en="Get a Band Notification When the AI Is Done: Sending PC Notifications to a Phone and Smart Band with KDE Connect">AI 작업이 끝나면 밴드로 알림 받기: KDE Connect로 PC 알림을 폰과 밴드에 보내기</h1>
+        <p class="article-summary" data-ko="AI 도구를 여러 개 쓰면서 진행 화면을 지켜보느라 그 시간에 할 수 있는 일을 놓치곤 했다. PC 알림을 폰을 거쳐 밴드로 보내고, Claude Code에 훅을 걸어 답이 끝나면 밴드로 알림이 오게 한 과정을 정리했다." data-en="Watching several AI tools work meant missing things I could have done in the meantime. This is how I sent PC notifications through my phone to a smart band and hooked Claude Code so a notification arrives when a reply is done.">AI 도구를 여러 개 쓰면서 진행 화면을 지켜보느라 그 시간에 할 수 있는 일을 놓치곤 했다. PC 알림을 폰을 거쳐 밴드로 보내고, Claude Code에 훅을 걸어 답이 끝나면 밴드로 알림이 오게 한 과정을 정리했다.</p>
+
+        <div class="article-byline">
+          <a class="author-pill" href="https://github.com/hobby-programmer-5000" target="_blank" rel="noopener noreferrer">
+            <img src="https://avatars.githubusercontent.com/u/350819703?v=4&s=48" width="24" height="24" alt="hobby-programmer-5000">
+            <span>@hobby-programmer-5000</span>
+          </a>
+          <span class="badge-pixel badge-owner"><svg class="ic" style="width:12px;height:12px" aria-hidden="true"><use href="#i-shield-check"/></svg><span data-i18n="article.ownerBadge">OWNER</span></span>
+          <span class="meta-item" data-ko="공저: Claude Code" data-en="with Claude Code">공저: Claude Code</span>
+          <span class="meta-item"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><time id="article-date" datetime="2026-12-11" data-iso="2026-12-11">2026-12-11</time></span>
+          <span class="meta-item"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span id="article-readtime" data-min="3" data-min-ko="3" data-min-en="4">3분 읽기</span></span>
+        </div>
+
+        <div class="article-tags" data-lang-block="ko"><span class="tag">#생산성</span><span class="tag">#KDE Connect</span><span class="tag">#Claude Code</span><span class="tag">#훅</span><span class="tag">#스마트밴드</span></div>
+<div class="article-tags" data-lang-block="en" hidden><span class="tag">#productivity</span><span class="tag">#kde-connect</span><span class="tag">#claude-code</span><span class="tag">#hooks</span><span class="tag">#smart-band</span></div>
+        <div class="resource-bar" aria-label="Resources"><p class="resource-bar-label" data-i18n="article.resources">PDF · 데이터 · 코드</p><a class="btn-sm primary" href="https://x.com/meme_n_chaos/status/2131073781259198784" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-external"/></svg><span data-ko="원문 스레드 (X, 스크린샷 포함)" data-en="Original thread on X (with screenshots)">원문 스레드 (X, 스크린샷 포함)</span></a><a class="btn-sm" href="https://kdeconnect.kde.org/" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-external"/></svg><span data-ko="KDE Connect 공식 사이트" data-en="KDE Connect official site">KDE Connect 공식 사이트</span></a><a class="btn-sm" href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-external"/></svg><span data-ko="Claude Code 훅 문서" data-en="Claude Code hooks reference">Claude Code 훅 문서</span></a></div>
+      </header>
+
+      <div id="lang-notice" class="lang-notice" hidden></div>
+      <details class="toc-box" data-lang-block="ko"><summary><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span data-i18n="article.toc">목차</span></summary><ol><li><a href="#sec-1-구성">구성</a></li><li><a href="#sec-2-1-설치">1. 설치</a></li><li><a href="#sec-3-2-페어링">2. 페어링</a></li><li><a href="#sec-4-3-플러그인">3. 플러그인</a></li><li><a href="#sec-5-4-밴드워치-앱-설정">4. 밴드(워치) 앱 설정</a></li><li><a href="#sec-6-5-ai-도구에-훅-걸기">5. AI 도구에 훅 걸기</a></li><li><a href="#sec-7-테스트">테스트</a></li><li><a href="#sec-8-알아-둘-점">알아 둘 점</a></li></ol></details>
+<details class="toc-box" data-lang-block="en" hidden><summary><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span data-i18n="article.toc">Table of contents</span></summary><ol><li><a href="#sec-1-how-it-fits-together">How it fits together</a></li><li><a href="#sec-2-1-install">1. Install</a></li><li><a href="#sec-3-2-pair">2. Pair</a></li><li><a href="#sec-4-3-plugins">3. Plugins</a></li><li><a href="#sec-5-4-band-watch-app">4. Band (watch) app</a></li><li><a href="#sec-6-5-hook-the-ai-tool">5. Hook the AI tool</a></li><li><a href="#sec-7-test">Test</a></li><li><a href="#sec-8-things-to-know">Things to know</a></li></ol></details>
+      <div class="prose" lang="ko" data-lang-block="ko">
+<p>AI 도구를 여러 개 같이 쓰다 보니 기다리는 시간이 꽤 길어졌다. 이 창에서 진행 상황을 보고, 저 창이 끝났는지 확인하고, 다시 처음 창으로 돌아오는 식이었다. 그 사이에 할 수 있는 일이 있었는데 화면만 보다가 놓친 적이 많았다.</p>
+<p>그래서 방식을 바꿨다. AI가 작업하는 동안 나는 내 일을 하고, 밴드에 알림이 오면 그때 확인한다. 그러려면 PC에서 생긴 알림이 손목까지 와야 했다. 이 글은 그 설정 과정을 정리한 것이다. X에 스레드로 먼저 올렸던 내용을 글로 다시 묶었고, 단계별 스크린샷은 <a href="https://x.com/meme_n_chaos/status/2131073781259198784" target="_blank" rel="noopener noreferrer">원문 스레드</a>에 있다.</p>
+<h2 id="sec-1-구성">구성</h2>
+<p>알림은 PC → 폰 → 밴드(워치) 순서로 간다.</p>
+<ul><li>PC와 폰 사이는 KDE Connect가 맡는다. Windows는 Microsoft Store, Android는 Play Store, iPhone은 App Store에서 받을 수 있다.</li><li>폰과 밴드 사이는 밴드 앱의 앱 알림 기능을 쓴다. 폰에 뜬 KDE Connect 알림을 밴드로 넘긴다.</li><li>AI 도구에는 작업이 끝날 때 KDE Connect 명령을 실행하는 훅을 건다.</li></ul>
+<p>순서는 설치, 페어링, 플러그인, 밴드 앱 설정, 훅 설정, 테스트다.</p>
+<h2 id="sec-2-1-설치">1. 설치</h2>
+<ul><li>PC: 스토어에서 KDE Connect를 설치한다.</li><li>폰: 와이파이 설정에서 IP를 DHCP에서 고정으로 바꾼 다음 KDE Connect를 설치한다.</li></ul>
+<p>KDE Connect는 PC와 폰이 같은 네트워크에 있을 때 연결된다. 나는 집 와이파이 하나에 둘 다 붙어 있는 상태에서 설정했다.</p>
+<h2 id="sec-3-2-페어링">2. 페어링</h2>
+<p>PC와 폰 양쪽에서 KDE Connect를 연 뒤 페어링한다. 한쪽에서 요청하고 다른 쪽에서 수락하면 된다.</p>
+<h2 id="sec-4-3-플러그인">3. 플러그인</h2>
+<p>기능이 플러그인 단위로 나뉘어 있어서, 알림 관련 플러그인을 양쪽에서 켜야 한다.</p>
+<ul><li>PC: KDE Connect → 연결된 기기 클릭 → 플러그인 설정 → '알림 보내기' 체크</li><li>폰: KDE Connect 앱 → 플러그인 설정 → '알림 받기' 켜기</li></ul>
+<h2 id="sec-5-4-밴드워치-앱-설정">4. 밴드(워치) 앱 설정</h2>
+<p>밴드는 폰 알림 중에서 허용한 앱의 알림만 받는다. KDE Connect를 그 목록에 넣는다.</p>
+<ul><li>밴드(워치) 앱 → 알림 설정 → 앱 알림 → 앱 관리 → KDE Connect 체크</li></ul>
+<p>내가 쓰는 건 미밴드라 그 앱 기준이다. 다른 밴드나 워치는 메뉴 이름이 다를 수 있다.</p>
+<h2 id="sec-6-5-ai-도구에-훅-걸기">5. AI 도구에 훅 걸기</h2>
+<p>여기까지 하면 PC 알림이 폰을 거쳐 밴드까지 간다. 남은 건 AI 도구가 일을 마쳤을 때 알림을 보내게 하는 것이다.</p>
+<p>나는 쓰고 있는 AI 도구(Claude Code)에 이렇게 요청했다.</p>
+<blockquote><p>KDE Connect로 우리 컴퓨터에서 폰으로 알림가게 설정해줘</p></blockquote>
+<p>Claude Code는 훅을 걸어야 한다면서 <code>~/.claude/settings.json</code>에 훅을 추가할지 물었고, 설정해 달라고 하자 바로 반영했다. 직접 손으로 하고 싶은 사람을 위해 결과를 적어 둔다. 기기 ID와 경로는 자리표시자로 바꿨다.</p>
+<p>알림은 두 경우에 간다.</p>
+<ul><li><code>Stop</code>: Claude가 답을 마쳤을 때</li><li><code>Notification</code>: 권한 허락이나 질문에 대한 답을 기다릴 때(<code>permission_prompt</code>, <code>elicitation_dialog</code>)</li></ul>
+<p><code>settings.json</code>에 들어간 부분은 다음과 같다.</p>
+<pre><code class="language-json">{
+  &quot;hooks&quot;: {
+    &quot;Stop&quot;: [
+      {
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;node \&quot;C:/Users/&lt;사용자&gt;/.claude/hooks/kdeconnect-notify.js\&quot;&quot;,
+            &quot;timeout&quot;: 10,
+            &quot;async&quot;: true
+          }
+        ]
+      }
+    ],
+    &quot;Notification&quot;: [
+      {
+        &quot;matcher&quot;: &quot;permission_prompt|elicitation_dialog&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;node \&quot;C:/Users/&lt;사용자&gt;/.claude/hooks/kdeconnect-notify.js\&quot;&quot;,
+            &quot;timeout&quot;: 10,
+            &quot;async&quot;: true
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+<p>훅이 실행하는 스크립트는 Claude Code가 넘겨준 정보로 메시지를 만들고, KDE Connect 명령줄 도구(<code>kdeconnect-cli</code>)로 폰에 핑을 보낸다. 메시지 앞에는 작업 폴더 이름이 붙고, 답을 마친 경우에는 마지막 답의 앞부분이 180자까지 들어간다.</p>
+<pre><code class="language-js">// kdeconnect-notify.js
+const { spawnSync } = require(&quot;child_process&quot;);
+const path = require(&quot;path&quot;);
+
+const DEVICE_ID = process.env.KDECONNECT_DEVICE_ID || &quot;&lt;기기 ID&gt;&quot;;
+const CLI = &quot;C:/Users/&lt;사용자&gt;/AppData/Local/Microsoft/WindowsApps/kdeconnect-cli.exe&quot;;
+const MAX = 180;
+
+if (process.env.KDECONNECT_NOTIFY === &quot;0&quot;) process.exit(0);
+
+let raw = &quot;&quot;;
+process.stdin.setEncoding(&quot;utf8&quot;);
+process.stdin.on(&quot;data&quot;, (c) =&gt; (raw += c));
+process.stdin.on(&quot;end&quot;, () =&gt; {
+  let input = {};
+  try { input = JSON.parse(raw || &quot;{}&quot;); } catch (_) {}
+
+  const tag = input.cwd ? `[${path.basename(input.cwd)}] ` : &quot;&quot;;
+  let msg;
+  if (input.hook_event_name === &quot;Notification&quot;) {
+    msg = `${tag}확인 필요: ${input.message || &quot;Claude가 기다리는 중&quot;}`;
+  } else {
+    const last = (input.last_assistant_message || &quot;&quot;).replace(/\s+/g, &quot; &quot;).trim();
+    msg = last ? `${tag}답변 완료: ${last}` : `${tag}Claude 답변 완료`;
+  }
+  if (msg.length &gt; MAX) msg = msg.slice(0, MAX - 1) + &quot;…&quot;;
+
+  spawnSync(CLI, [&quot;-d&quot;, DEVICE_ID, &quot;--ping-msg&quot;, msg], { timeout: 8000, windowsHide: true });
+  process.exit(0);
+});</code></pre>
+<p>기기 ID는 PC에서 <code>kdeconnect-cli -l</code>을 실행하면 나온다. 위 경로는 Microsoft Store로 설치했을 때 기준이다.</p>
+<p>Claude Code가 아닌 다른 AI 도구도 작업이 끝날 때 명령을 실행하는 기능이 있으면 같은 <code>kdeconnect-cli</code> 명령을 걸면 된다. 방법이 헷갈리면 그 도구에 위와 같은 문장으로 요청하는 게 제일 빠르다.</p>
+<h2 id="sec-7-테스트">테스트</h2>
+<p>설정이 끝나면 두 가지를 확인한다.</p>
+<ol><li>연결 테스트: PC의 KDE Connect에서 '핑 보내기'를 누른다. 밴드가 반응하면 성공이다.</li><li>AI 알림 테스트(훅을 건 경우): AI 도구에 알림 테스트를 요청한다. 밴드가 반응하면 역시 성공이다.</li></ol>
+<p>나는 Claude Code에 &quot;알림 다시 테스트&quot;라고 보냈다. Claude는 이번 답장에서 따로 보낸 알림은 없고, 턴이 끝날 때 Stop 훅이 자동으로 폰에 알림을 보낸다고 답했다. 그 답이 끝나자 밴드에 알림이 왔다.</p>
+<h2 id="sec-8-알아-둘-점">알아 둘 점</h2>
+<ul><li>PC와 폰이 같은 네트워크에 있어야 한다. 폰이 다른 와이파이나 모바일 데이터로 넘어가면 알림이 오지 않는다.</li><li><code>Stop</code> 훅은 답이 끝날 때마다 실행된다. 짧은 질문을 자주 주고받으면 밴드도 그만큼 자주 울린다.</li><li>답의 앞부분이 그대로 폰과 밴드 화면에 뜬다. 다른 사람이 볼 수 있는 자리라면 이 점을 생각해 두자.</li><li>잠시 끄고 싶으면 환경변수 <code>KDECONNECT_NOTIFY=0</code>을 주거나, <code>settings.json</code>에서 훅을 지우면 된다.</li></ul>
+<p>이대로 했는데도 연동이 안 되면 쓰고 있는 AI에게 물어보면서 진행하면 된다.</p>
+</div>
+<div class="prose" lang="en" data-lang-block="en" hidden>
+<p>I use several AI tools at once, and the waiting added up. I would check progress in one window, see whether another one had finished, then go back to the first. There were things I could have done in that time, and I often missed them because I was watching the screen.</p>
+<p>So I changed the setup. While the AI works, I do my own work, and I check back when my band buzzes. For that, a notification on the PC had to reach my wrist. This post walks through the setup. I first posted it as a thread on X; the step-by-step screenshots are in the <a href="https://x.com/meme_n_chaos/status/2131073781259198784" target="_blank" rel="noopener noreferrer">original thread</a> (Korean UI).</p>
+<h2 id="sec-1-how-it-fits-together">How it fits together</h2>
+<p>Notifications go PC → phone → band (or watch).</p>
+<ul><li>KDE Connect handles PC to phone. It is on the Microsoft Store for Windows, the Play Store for Android and the App Store for iPhone.</li><li>The band's own phone app handles phone to band, through its app notification setting. It forwards the KDE Connect notification that shows up on the phone.</li><li>The AI tool gets a hook that runs a KDE Connect command when it finishes.</li></ul>
+<p>The steps are: install, pair, enable plugins, set up the band app, add the hook, test.</p>
+<h2 id="sec-2-1-install">1. Install</h2>
+<ul><li>PC: install KDE Connect from the store.</li><li>Phone: in the Wi-Fi settings, change the IP from DHCP to static, then install KDE Connect.</li></ul>
+<p>KDE Connect connects when the PC and phone are on the same network. I set this up with both on one home Wi-Fi network.</p>
+<h2 id="sec-3-2-pair">2. Pair</h2>
+<p>Open KDE Connect on both the PC and the phone and pair them: request on one side, accept on the other.</p>
+<h2 id="sec-4-3-plugins">3. Plugins</h2>
+<p>Features are split into plugins, so the notification plugins have to be on at both ends.</p>
+<ul><li>PC: KDE Connect → click the paired device → plugin settings → check &quot;Send notifications&quot;</li><li>Phone: KDE Connect app → plugin settings → turn on &quot;Receive notifications&quot;</li></ul>
+<h2 id="sec-5-4-band-watch-app">4. Band (watch) app</h2>
+<p>The band only shows notifications from apps you allow. Add KDE Connect to that list.</p>
+<ul><li>Band app → notification settings → app notifications → manage apps → check KDE Connect</li></ul>
+<p>I use a Mi Band, so the menus above are from its app. Other bands and watches may name things differently.</p>
+<h2 id="sec-6-5-hook-the-ai-tool">5. Hook the AI tool</h2>
+<p>At this point a PC notification reaches the band through the phone. What is left is making the AI tool send one when it finishes.</p>
+<p>I asked the AI tool I use (Claude Code):</p>
+<blockquote><p>Set it up so our computer sends notifications to my phone through KDE Connect.</p></blockquote>
+<p>Claude Code said this needed a hook, asked whether to add one to <code>~/.claude/settings.json</code>, and added it when I said yes. Here is the result for anyone who wants to do it by hand. The device ID and paths are placeholders.</p>
+<p>A notification goes out in two cases:</p>
+<ul><li><code>Stop</code>: Claude has finished a reply</li><li><code>Notification</code>: Claude is waiting for a permission or an answer (<code>permission_prompt</code>, <code>elicitation_dialog</code>)</li></ul>
+<p>The part added to <code>settings.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;hooks&quot;: {
+    &quot;Stop&quot;: [
+      {
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;node \&quot;C:/Users/&lt;user&gt;/.claude/hooks/kdeconnect-notify.js\&quot;&quot;,
+            &quot;timeout&quot;: 10,
+            &quot;async&quot;: true
+          }
+        ]
+      }
+    ],
+    &quot;Notification&quot;: [
+      {
+        &quot;matcher&quot;: &quot;permission_prompt|elicitation_dialog&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;node \&quot;C:/Users/&lt;user&gt;/.claude/hooks/kdeconnect-notify.js\&quot;&quot;,
+            &quot;timeout&quot;: 10,
+            &quot;async&quot;: true
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+<p>The script builds a message from what Claude Code passes in and sends it to the phone as a ping with the KDE Connect command-line tool (<code>kdeconnect-cli</code>). The message starts with the working folder's name, and for a finished reply it includes the first 180 characters of that reply. (The message labels are in Korean in my copy; they are translated here.)</p>
+<pre><code class="language-js">// kdeconnect-notify.js
+const { spawnSync } = require(&quot;child_process&quot;);
+const path = require(&quot;path&quot;);
+
+const DEVICE_ID = process.env.KDECONNECT_DEVICE_ID || &quot;&lt;device id&gt;&quot;;
+const CLI = &quot;C:/Users/&lt;user&gt;/AppData/Local/Microsoft/WindowsApps/kdeconnect-cli.exe&quot;;
+const MAX = 180;
+
+if (process.env.KDECONNECT_NOTIFY === &quot;0&quot;) process.exit(0);
+
+let raw = &quot;&quot;;
+process.stdin.setEncoding(&quot;utf8&quot;);
+process.stdin.on(&quot;data&quot;, (c) =&gt; (raw += c));
+process.stdin.on(&quot;end&quot;, () =&gt; {
+  let input = {};
+  try { input = JSON.parse(raw || &quot;{}&quot;); } catch (_) {}
+
+  const tag = input.cwd ? `[${path.basename(input.cwd)}] ` : &quot;&quot;;
+  let msg;
+  if (input.hook_event_name === &quot;Notification&quot;) {
+    msg = `${tag}Needs you: ${input.message || &quot;Claude is waiting&quot;}`;
+  } else {
+    const last = (input.last_assistant_message || &quot;&quot;).replace(/\s+/g, &quot; &quot;).trim();
+    msg = last ? `${tag}Done: ${last}` : `${tag}Claude finished`;
+  }
+  if (msg.length &gt; MAX) msg = msg.slice(0, MAX - 1) + &quot;…&quot;;
+
+  spawnSync(CLI, [&quot;-d&quot;, DEVICE_ID, &quot;--ping-msg&quot;, msg], { timeout: 8000, windowsHide: true });
+  process.exit(0);
+});</code></pre>
+<p>Run <code>kdeconnect-cli -l</code> on the PC to get the device ID. The path above is where the Microsoft Store version puts the tool.</p>
+<p>Other AI tools work the same way if they can run a command when a task ends: point that at the same <code>kdeconnect-cli</code> command. If you are not sure how, asking the tool itself with a sentence like the one above is the quickest route.</p>
+<h2 id="sec-7-test">Test</h2>
+<p>Once everything is set, check two things.</p>
+<ol><li>Connection: in KDE Connect on the PC, click &quot;Send ping&quot;. If the band reacts, it works.</li><li>AI notification (if you added the hook): ask the AI tool to test the notification. If the band reacts, that works too.</li></ol>
+<p>I sent Claude Code &quot;test the notification again&quot;. It replied that it had not sent anything itself in that reply, and that the Stop hook would notify my phone when the turn ended. When that reply finished, the band got the notification.</p>
+<h2 id="sec-8-things-to-know">Things to know</h2>
+<ul><li>The PC and phone have to be on the same network. If the phone moves to another Wi-Fi network or mobile data, notifications stop.</li><li>The <code>Stop</code> hook runs after every reply. Many short back-and-forth messages mean many buzzes.</li><li>The start of each reply shows up on the phone and band screens as is. Keep that in mind if other people can see them.</li><li>To turn it off for a while, set the environment variable <code>KDECONNECT_NOTIFY=0</code> or remove the hooks from <code>settings.json</code>.</li></ul>
+<p>If it still does not connect after all this, ask the AI you use and work through it together.</p>
+</div>
+
+      <nav class="article-foot-nav" aria-label="Article navigation">
+        <a class="btn" href="../" data-i18n="article.back">← 아티클 목록</a>
+        <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn-sm" href="../python-vs-csharp-rtx4090/">← <span data-ko="RTX 4090에서 붙어 본 Python vs 현대 C#: 89건 실측이 가른 진짜 경계선" data-en="Python vs Modern C# on an RTX 4090: 89 Benchmarks from CPU Parsing to Transformer Training">RTX 4090에서 붙어 본 Python vs 현대 C#: 89건 실측이 가른 진짜 경계선</span></a></div>
+      </nav>
+    </article>
+  </main>
+
+  <div class="checker" aria-hidden="true"></div>
+
+  <footer class="footer" style="margin-top:0">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.pfp">PFP by ChatGPT (guy irl ^^)</p>
+      <p>
+        <a href="https://github.com/hobby-programmer-5000/hobby-programmer-5000.github.io/blob/main/REFERENCES.md" data-i18n="footer.refs">References</a>
+        ·
+        <a href="https://github.com/hobby-programmer-5000/hobby-programmer-5000.github.io/blob/main/CREDITS.md" data-i18n="footer.credits">Credits</a>
+        ·
+        <a href="https://github.com/hobby-programmer-5000/hobby-programmer-5000.github.io" data-i18n="footer.source">Source</a>
+      </p>
+    </div>
+  </footer>
+
+  <dialog id="img-dialog" class="img-dialog" aria-label="Figure preview">
+    <img id="img-dialog-img" src="" alt="">
+    <div class="img-dialog-bar">
+      <span id="img-dialog-cap"></span>
+      <button id="img-dialog-close" class="btn-sm" type="button" data-i18n="article.close">닫기</button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,7 +1,47 @@
 {
   "user": "hobby-programmer-5000",
-  "generated": "2026-12-07T15:25:11.492Z",
+  "generated": "2026-12-11T07:49:24.443Z",
   "articles": [
+    {
+      "slug": "pc-notify-to-band",
+      "source": "repo",
+      "author": "hobby-programmer-5000",
+      "published": "2026-12-11",
+      "updated": "2026-12-11",
+      "title": {
+        "ko": "AI 작업이 끝나면 밴드로 알림 받기: KDE Connect로 PC 알림을 폰과 밴드에 보내기",
+        "en": "Get a Band Notification When the AI Is Done: Sending PC Notifications to a Phone and Smart Band with KDE Connect"
+      },
+      "summary": {
+        "ko": "AI 도구를 여러 개 쓰면서 진행 화면을 지켜보느라 그 시간에 할 수 있는 일을 놓치곤 했다. PC 알림을 폰을 거쳐 밴드로 보내고, Claude Code에 훅을 걸어 답이 끝나면 밴드로 알림이 오게 한 과정을 정리했다.",
+        "en": "Watching several AI tools work meant missing things I could have done in the meantime. This is how I sent PC notifications through my phone to a smart band and hooked Claude Code so a notification arrives when a reply is done."
+      },
+      "tags": {
+        "ko": [
+          "생산성",
+          "KDE Connect",
+          "Claude Code",
+          "훅",
+          "스마트밴드"
+        ],
+        "en": [
+          "productivity",
+          "kde-connect",
+          "claude-code",
+          "hooks",
+          "smart-band"
+        ]
+      },
+      "langs": [
+        "ko",
+        "en"
+      ],
+      "readingTimeMin": {
+        "ko": 3,
+        "en": 4
+      },
+      "url": "articles/pc-notify-to-band/"
+    },
     {
       "slug": "python-vs-csharp-rtx4090",
       "source": "repo",
