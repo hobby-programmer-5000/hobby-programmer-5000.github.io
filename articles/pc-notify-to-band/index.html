@@ -179,12 +179,11 @@ process.stdin.on(&quot;end&quot;, () =&gt; {
   spawnSync(CLI, [&quot;-d&quot;, DEVICE_ID, &quot;--ping-msg&quot;, msg], { timeout: 8000, windowsHide: true });
   process.exit(0);
 });</code></pre>
-<p>기기 ID는 PC에서 <code>kdeconnect-cli -l</code>을 실행하면 나온다. 위 경로는 Microsoft Store로 설치했을 때 기준이다.</p>
-<p>Claude Code가 아닌 다른 AI 도구도 작업이 끝날 때 명령을 실행하는 기능이 있으면 같은 <code>kdeconnect-cli</code> 명령을 걸면 된다. 방법이 헷갈리면 그 도구에 위와 같은 문장으로 요청하는 게 제일 빠르다.</p>
+<p>기기 ID는 PC에서 <code>kdeconnect-cli -l</code>을 실행하면 나온다. 스크립트의 <code>CLI</code> 경로는 KDE Connect를 Microsoft Store로 설치했을 때 기준이다.</p>
+<p>Claude Code가 아닌 다른 AI 도구도 작업이 끝날 때 명령을 실행하는 기능이 있으면 같은 <code>kdeconnect-cli</code> 명령을 걸면 된다. 방법이 헷갈리면 그 도구에 &quot;KDE Connect로 우리 컴퓨터에서 폰으로 알림가게 설정해줘&quot;라고 요청하는 게 제일 빠르다.</p>
 <h2 id="sec-7-테스트">테스트</h2>
 <p>설정이 끝나면 두 가지를 확인한다.</p>
 <ol><li>연결 테스트: PC의 KDE Connect에서 '핑 보내기'를 누른다. 밴드가 반응하면 성공이다.</li><li>AI 알림 테스트(훅을 건 경우): AI 도구에 알림 테스트를 요청한다. 밴드가 반응하면 역시 성공이다.</li></ol>
-<p>나는 Claude Code에 &quot;알림 다시 테스트&quot;라고 보냈다. Claude는 이번 답장에서 따로 보낸 알림은 없고, 턴이 끝날 때 Stop 훅이 자동으로 폰에 알림을 보낸다고 답했다. 그 답이 끝나자 밴드에 알림이 왔다.</p>
 <h2 id="sec-8-알아-둘-점">알아 둘 점</h2>
 <ul><li>PC와 폰이 같은 네트워크에 있어야 한다. 폰이 다른 와이파이나 모바일 데이터로 넘어가면 알림이 오지 않는다.</li><li><code>Stop</code> 훅은 답이 끝날 때마다 실행된다. 짧은 질문을 자주 주고받으면 밴드도 그만큼 자주 울린다.</li><li>답의 앞부분이 그대로 폰과 밴드 화면에 뜬다. 다른 사람이 볼 수 있는 자리라면 이 점을 생각해 두자.</li><li>잠시 끄고 싶으면 환경변수 <code>KDECONNECT_NOTIFY=0</code>을 주거나, <code>settings.json</code>에서 훅을 지우면 된다.</li></ul>
 <p>이대로 했는데도 연동이 안 되면 쓰고 있는 AI에게 물어보면서 진행하면 된다.</p>
@@ -276,12 +275,11 @@ process.stdin.on(&quot;end&quot;, () =&gt; {
   spawnSync(CLI, [&quot;-d&quot;, DEVICE_ID, &quot;--ping-msg&quot;, msg], { timeout: 8000, windowsHide: true });
   process.exit(0);
 });</code></pre>
-<p>Run <code>kdeconnect-cli -l</code> on the PC to get the device ID. The path above is where the Microsoft Store version puts the tool.</p>
-<p>Other AI tools work the same way if they can run a command when a task ends: point that at the same <code>kdeconnect-cli</code> command. If you are not sure how, asking the tool itself with a sentence like the one above is the quickest route.</p>
+<p>Run <code>kdeconnect-cli -l</code> on the PC to get the device ID. The <code>CLI</code> path in the script is where the Microsoft Store version of KDE Connect puts the tool.</p>
+<p>Other AI tools work the same way if they can run a command when a task ends: point that at the same <code>kdeconnect-cli</code> command. If you are not sure how, the quickest route is to ask the tool itself: &quot;Set it up so our computer sends notifications to my phone through KDE Connect.&quot;</p>
 <h2 id="sec-7-test">Test</h2>
 <p>Once everything is set, check two things.</p>
 <ol><li>Connection: in KDE Connect on the PC, click &quot;Send ping&quot;. If the band reacts, it works.</li><li>AI notification (if you added the hook): ask the AI tool to test the notification. If the band reacts, that works too.</li></ol>
-<p>I sent Claude Code &quot;test the notification again&quot;. It replied that it had not sent anything itself in that reply, and that the Stop hook would notify my phone when the turn ended. When that reply finished, the band got the notification.</p>
 <h2 id="sec-8-things-to-know">Things to know</h2>
 <ul><li>The PC and phone have to be on the same network. If the phone moves to another Wi-Fi network or mobile data, notifications stop.</li><li>The <code>Stop</code> hook runs after every reply. Many short back-and-forth messages mean many buzzes.</li><li>The start of each reply shows up on the phone and band screens as is. Keep that in mind if other people can see them.</li><li>To turn it off for a while, set the environment variable <code>KDECONNECT_NOTIFY=0</code> or remove the hooks from <code>settings.json</code>.</li></ul>
 <p>If it still does not connect after all this, ask the AI you use and work through it together.</p>

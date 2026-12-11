@@ -124,9 +124,9 @@ process.stdin.on("end", () => {
 });
 ```
 
-기기 ID는 PC에서 `kdeconnect-cli -l`을 실행하면 나온다. 위 경로는 Microsoft Store로 설치했을 때 기준이다.
+기기 ID는 PC에서 `kdeconnect-cli -l`을 실행하면 나온다. 스크립트의 `CLI` 경로는 KDE Connect를 Microsoft Store로 설치했을 때 기준이다.
 
-Claude Code가 아닌 다른 AI 도구도 작업이 끝날 때 명령을 실행하는 기능이 있으면 같은 `kdeconnect-cli` 명령을 걸면 된다. 방법이 헷갈리면 그 도구에 위와 같은 문장으로 요청하는 게 제일 빠르다.
+Claude Code가 아닌 다른 AI 도구도 작업이 끝날 때 명령을 실행하는 기능이 있으면 같은 `kdeconnect-cli` 명령을 걸면 된다. 방법이 헷갈리면 그 도구에 "KDE Connect로 우리 컴퓨터에서 폰으로 알림가게 설정해줘"라고 요청하는 게 제일 빠르다.
 
 ## 테스트
 
@@ -134,8 +134,6 @@ Claude Code가 아닌 다른 AI 도구도 작업이 끝날 때 명령을 실행�
 
 1. 연결 테스트: PC의 KDE Connect에서 '핑 보내기'를 누른다. 밴드가 반응하면 성공이다.
 2. AI 알림 테스트(훅을 건 경우): AI 도구에 알림 테스트를 요청한다. 밴드가 반응하면 역시 성공이다.
-
-나는 Claude Code에 "알림 다시 테스트"라고 보냈다. Claude는 이번 답장에서 따로 보낸 알림은 없고, 턴이 끝날 때 Stop 훅이 자동으로 폰에 알림을 보낸다고 답했다. 그 답이 끝나자 밴드에 알림이 왔다.
 
 ## 알아 둘 점
 

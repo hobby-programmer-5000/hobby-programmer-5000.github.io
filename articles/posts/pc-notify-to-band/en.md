@@ -124,9 +124,9 @@ process.stdin.on("end", () => {
 });
 ```
 
-Run `kdeconnect-cli -l` on the PC to get the device ID. The path above is where the Microsoft Store version puts the tool.
+Run `kdeconnect-cli -l` on the PC to get the device ID. The `CLI` path in the script is where the Microsoft Store version of KDE Connect puts the tool.
 
-Other AI tools work the same way if they can run a command when a task ends: point that at the same `kdeconnect-cli` command. If you are not sure how, asking the tool itself with a sentence like the one above is the quickest route.
+Other AI tools work the same way if they can run a command when a task ends: point that at the same `kdeconnect-cli` command. If you are not sure how, the quickest route is to ask the tool itself: "Set it up so our computer sends notifications to my phone through KDE Connect."
 
 ## Test
 
@@ -134,8 +134,6 @@ Once everything is set, check two things.
 
 1. Connection: in KDE Connect on the PC, click "Send ping". If the band reacts, it works.
 2. AI notification (if you added the hook): ask the AI tool to test the notification. If the band reacts, that works too.
-
-I sent Claude Code "test the notification again". It replied that it had not sent anything itself in that reply, and that the Stop hook would notify my phone when the turn ended. When that reply finished, the band got the notification.
 
 ## Things to know
 
