@@ -1,6 +1,6 @@
 {
   "user": "hobby-programmer-5000",
-  "generated": "2026-12-11T07:55:41.628Z",
+  "generated": "2026-12-11T07:59:42.612Z",
   "articles": [
     {
       "slug": "pc-notify-to-band",
@@ -37,7 +37,7 @@
         "en"
       ],
       "readingTimeMin": {
-        "ko": 3,
+        "ko": 4,
         "en": 4
       },
       "url": "articles/pc-notify-to-band/"

@@ -1,25 +1,25 @@
 # Get a Band Notification When the AI Is Done: Sending PC Notifications to a Phone and Smart Band with KDE Connect
 
-I use several AI tools at once, and the waiting added up. I would check progress in one window, see whether another one had finished, then go back to the first. There were things I could have done in that time, and I often missed them because I was watching the screen.
+I use several AI tools at once, and the waiting added up. I would check progress in one window, see whether another had finished, then go back to the first. There were things I could have done in that time, and I often missed them because I was watching the screen.
 
-So I changed the setup. While the AI works, I do my own work, and I check back when my band buzzes. For that, a notification on the PC had to reach my wrist. This post walks through the setup. I first posted it as a thread on X; the step-by-step screenshots are in the [original thread](https://x.com/meme_n_chaos/status/2131073781259198784) (Korean UI).
+So I changed the setup. While the AI works, I do my own work and check back when my band buzzes. For that, a notification on the PC had to reach my wrist.
+
+This post walks through the setup. I first posted it as a thread on X; the step-by-step screenshots are in the [original thread](https://x.com/meme_n_chaos/status/2131073781259198784) (Korean UI).
 
 ## How it fits together
 
 Notifications go PC → phone → band (or watch).
 
-- KDE Connect handles PC to phone. It is on the Microsoft Store for Windows, the Play Store for Android and the App Store for iPhone.
-- The band's own phone app handles phone to band, through its app notification setting. It forwards the KDE Connect notification that shows up on the phone.
-- The AI tool gets a hook that runs a KDE Connect command when it finishes.
-
-The steps are: install, pair, enable plugins, set up the band app, add the hook, test.
+- PC → phone: KDE Connect sends PC notifications to the phone.
+- Phone → band: the band's phone app forwards the KDE Connect notification to the band.
+- AI tool → PC: a hook in the AI tool sends a KDE Connect notification when a task ends. A hook is a command the AI tool runs on its own at a set moment, such as when it finishes a reply.
 
 ## 1. Install
 
-- PC: install KDE Connect from the store.
-- Phone: in the Wi-Fi settings, change the IP from DHCP to static, then install KDE Connect.
+- PC (Windows): install KDE Connect from the Microsoft Store.
+- Phone: in the Wi-Fi settings, change the IP from DHCP to static, then install KDE Connect from the Play Store (Android) or the App Store (iPhone).
 
-KDE Connect connects when the PC and phone are on the same network. I set this up with both on one home Wi-Fi network.
+Keep the PC and phone on the same Wi-Fi network. KDE Connect only connects when both are on the same network.
 
 ## 2. Pair
 
@@ -27,7 +27,7 @@ Open KDE Connect on both the PC and the phone and pair them: request on one side
 
 ## 3. Plugins
 
-Features are split into plugins, so the notification plugins have to be on at both ends.
+KDE Connect splits its features into plugins. Turn on the notification plugins at both ends.
 
 - PC: KDE Connect → click the paired device → plugin settings → check "Send notifications"
 - Phone: KDE Connect app → plugin settings → turn on "Receive notifications"
@@ -38,24 +38,44 @@ The band only shows notifications from apps you allow. Add KDE Connect to that l
 
 - Band app → notification settings → app notifications → manage apps → check KDE Connect
 
-I use a Mi Band, so the menus above are from its app. Other bands and watches may name things differently.
+I use a Mi Band, so these menus are from its app. Other bands and watches may name things differently.
 
 ## 5. Hook the AI tool
 
 At this point a PC notification reaches the band through the phone. What is left is making the AI tool send one when it finishes.
 
-I asked the AI tool I use (Claude Code):
+I did not write the hook myself; I asked the AI tool. I use Claude Code, and I sent it this:
 
 > Set it up so our computer sends notifications to my phone through KDE Connect.
 
-Claude Code said this needed a hook, asked whether to add one to `~/.claude/settings.json`, and added it when I said yes. Here is the result for anyone who wants to do it by hand. The device ID and paths are placeholders.
+Claude Code asked whether to add a hook to `~/.claude/settings.json` and added it when I said yes. The hook sends a notification in two cases, each starting with the name of the folder being worked on.
 
-A notification goes out in two cases:
+- Claude has finished a reply: "Done" and the start of the reply.
+- Claude is waiting for a permission or an answer from me: "Needs you" and Claude Code's message.
 
-- `Stop`: Claude has finished a reply
-- `Notification`: Claude is waiting for a permission or an answer (`permission_prompt`, `elicitation_dialog`)
+Other AI tools work the same way if they can run a command when a task ends. Ask that tool the same thing: "Set it up so our computer sends notifications to my phone through KDE Connect." If you would rather set it up by hand, the actual configuration is at the end of this post under "Setting it up by hand".
 
-The part added to `settings.json`:
+## Test
+
+Once everything is set, check two things.
+
+1. Connection: in KDE Connect on the PC, click "Send ping". A ping is a short notification that checks the connection. If the band reacts, it works.
+2. AI notification (if you added the hook): ask the AI tool to test the notification. If the band reacts, that works too.
+
+## Things to know
+
+- If the phone moves to another Wi-Fi network or mobile data, notifications stop.
+- A notification goes out after every reply. Many short back-and-forth messages mean many buzzes.
+- The start of each reply shows up on the phone and band screens as is. Keep that in mind if other people can see them.
+- To turn it off for a while, set the environment variable `KDECONNECT_NOTIFY=0` or remove the hooks from `settings.json`.
+
+If it still does not connect after all this, ask the AI you use and work through it together.
+
+## Setting it up by hand
+
+This is the configuration Claude Code made for me, with the device ID and paths replaced by placeholders. The message labels are in Korean in my copy; they are translated here.
+
+`settings.json` gets two hooks. `Stop` runs when Claude finishes a reply. `Notification` runs when Claude is waiting for a permission (`permission_prompt`) or an answer to a question (`elicitation_dialog`). Both call the same script.
 
 ```json
 {
@@ -89,7 +109,7 @@ The part added to `settings.json`:
 }
 ```
 
-The script builds a message from what Claude Code passes in and sends it to the phone as a ping with the KDE Connect command-line tool (`kdeconnect-cli`). The message starts with the working folder's name, and for a finished reply it includes the first 180 characters of that reply. (The message labels are in Korean in my copy; they are translated here.)
+The script builds a message from what Claude Code passes in and sends it to the phone as a ping with the KDE Connect command-line tool (`kdeconnect-cli`). Messages are cut at 180 characters.
 
 ```js
 // kdeconnect-notify.js
@@ -124,22 +144,5 @@ process.stdin.on("end", () => {
 });
 ```
 
-Run `kdeconnect-cli -l` on the PC to get the device ID. The `CLI` path in the script is where the Microsoft Store version of KDE Connect puts the tool.
-
-Other AI tools work the same way if they can run a command when a task ends: point that at the same `kdeconnect-cli` command. If you are not sure how, the quickest route is to ask the tool itself: "Set it up so our computer sends notifications to my phone through KDE Connect."
-
-## Test
-
-Once everything is set, check two things.
-
-1. Connection: in KDE Connect on the PC, click "Send ping". If the band reacts, it works.
-2. AI notification (if you added the hook): ask the AI tool to test the notification. If the band reacts, that works too.
-
-## Things to know
-
-- The PC and phone have to be on the same network. If the phone moves to another Wi-Fi network or mobile data, notifications stop.
-- The `Stop` hook runs after every reply. Many short back-and-forth messages mean many buzzes.
-- The start of each reply shows up on the phone and band screens as is. Keep that in mind if other people can see them.
-- To turn it off for a while, set the environment variable `KDECONNECT_NOTIFY=0` or remove the hooks from `settings.json`.
-
-If it still does not connect after all this, ask the AI you use and work through it together.
+- Run `kdeconnect-cli -l` on the PC to get the device ID.
+- The `CLI` path in the script is where the Microsoft Store version of KDE Connect puts the tool.
