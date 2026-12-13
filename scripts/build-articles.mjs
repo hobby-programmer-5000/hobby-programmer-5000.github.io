@@ -95,6 +95,8 @@ function convertMath(s) {
 }
 
 function renderInline(raw) {
+  // NUL marks the placeholders below, so the text itself must not carry one.
+  raw = String(raw).replace(/\u0000/g, "");
   // Extract inline code spans first so formatting inside `code` is untouched.
   const codes = [];
   let s = raw.replace(/`([^`]+)`/g, (_, code) => {
@@ -130,8 +132,9 @@ function renderInline(raw) {
   // Protect Markdown-escaped asterisks (\*) so emphasis parsing does not eat them
   s = s.replace(/\\\*/g, "\u0000STAR\u0000");
 
-  // Auto-link bare https:// URLs (e.g. DOI links in references)
-  s = s.replace(/(https?:\/\/[^\s<)]+[^\s<).,;:])/g, (url) => {
+  // Auto-link bare https:// URLs (e.g. DOI links in references). A URL stops at a placeholder (NUL):
+  // a link placeholder restored inside this href would close the attribute.
+  s = s.replace(/(https?:\/\/[^\s<)\u0000]+[^\s<).,;:\u0000])/g, (url) => {
     return `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`;
   });
 
