@@ -9,22 +9,30 @@ on:
     - cron: "17 3 * * *" # daily, to pick up new repositories and stars
   workflow_dispatch:
 
-permissions:
-  contents: read
-  issues: read
-  pages: write
-  id-token: write
+# No permission by default: each job asks for what it needs.
+permissions: {}
 
 concurrency:
-  group: pages
+  # Issue events from anyone but the owner build nothing (see the build job's condition), but the run
+  # itself still starts. Such a run gets a group of its own, so that opening or editing an issue
+  # cannot cancel a deployment that is in progress.
+  group: ${{ (github.event_name == 'issues' && github.event.issue.user.login != github.repository_owner) && format('ignored-{0}', github.run_id) || 'pages' }}
   cancel-in-progress: true
 
 jobs:
   build:
     if: github.event_name != 'issues' || github.event.issue.user.login == github.repository_owner
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # The build reads the repository and its issues. It cannot deploy.
+    permissions:
+      contents: read
+      issues: read
+      pages: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -33,12 +41,15 @@ jobs:
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/fetch-repos.mjs ${{ github.repository_owner }}
+          OWNER: ${{ github.repository_owner }}
+        run: node scripts/fetch-repos.mjs "$OWNER"
       - name: Build articles
         # Compiles articles/posts/ and owner-authored GitHub Issues labeled "article".
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/build-articles.mjs ${{ github.repository_owner }} ${{ github.event.repository.name }}
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+        run: node scripts/build-articles.mjs "$OWNER" "$REPO"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -47,6 +58,10 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
