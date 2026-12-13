@@ -114,7 +114,11 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
 };
 
-let lang = store.get("lang") || ((navigator.language || "").toLowerCase().startsWith("ko") ? "ko" : "en");
+// Only "ko" and "en" exist. Every project page on this origin shares localStorage, so the saved value is checked.
+const savedLang = store.get("lang");
+let lang = savedLang === "ko" || savedLang === "en"
+  ? savedLang
+  : ((navigator.language || "").toLowerCase().startsWith("ko") ? "ko" : "en");
 let data = null;
 let articles = null;
 let tools = null;
@@ -221,7 +225,8 @@ function card(r) {
   meta.append(el("span", { title: "Stars" }, icon("i-star"), String(r.stars)));
   if (r.forks) meta.append(el("span", { title: "Forks" }, icon("i-fork"), String(r.forks)));
   meta.append(el("span", {}, el("time", { datetime: r.pushed, text: relTime(r.pushed) })));
-  if (r.homepage) {
+  // The homepage field is free text on GitHub: link it only when it is a web address.
+  if (/^https?:\/\//i.test(r.homepage || "")) {
     meta.append(el("a", { class: "home-link", href: r.homepage, rel: "noopener" }, icon("i-external"), t("site")));
   }
   return el("article", { class: "card" },

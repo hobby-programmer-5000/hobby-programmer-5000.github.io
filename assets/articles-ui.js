@@ -73,7 +73,11 @@ const artStore = {
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
 };
 
-let artLang = artStore.get("lang") || ((navigator.language || "").toLowerCase().startsWith("ko") ? "ko" : "en");
+// Only "ko" and "en" exist. Every project page on this origin shares localStorage, so the saved value is checked.
+const savedLang = artStore.get("lang");
+let artLang = savedLang === "ko" || savedLang === "en"
+  ? savedLang
+  : ((navigator.language || "").toLowerCase().startsWith("ko") ? "ko" : "en");
 const THEMES = ["auto", "light", "dark"];
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => Array.from(document.querySelectorAll(s));

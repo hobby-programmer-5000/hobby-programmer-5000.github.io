@@ -30,16 +30,22 @@ function escHtml(s) {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 function safeUrl(raw) {
-  const u = String(raw || "").trim();
+  // Browsers drop control characters when they read a URL, so remove them before the checks:
+  // "\u0001javascript:..." must not pass as a relative path.
+  const u = String(raw || "").replace(/[\u0000-\u001f\u007f-\u009f]/g, "").trim();
   if (!u) return "#";
-  if (/^(https?:\/\/|\/|\.{1,2}\/|#)/i.test(u)) return u;
-  // Relative filename without protocol (e.g. assets/fig1.png)
-  if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(u)) return u;
-  return "#";
+  if (/^https?:\/\//i.test(u)) return u;
+  // Any other scheme (javascript:, data:, vbscript:, ...) is refused.
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(u)) return "#";
+  // "//host" and backslash forms leave the site without naming a scheme.
+  if (/^[/\\]{2}/.test(u) || u.startsWith("\\")) return "#";
+  // Site-relative path, fragment or relative filename (e.g. assets/fig1.png)
+  return u;
 }
 
 function slugifyHeading(text, idx) {
@@ -72,14 +78,16 @@ function estimateReadMin(md, lang) {
 }
 
 function convertMath(s) {
+  // The result is inserted as HTML without further escaping, so every captured group that
+  // can hold free text is escaped here. The other groups only match digits and dots.
   const rules = [
     [/\$p\s*=\s*([0-9.]+)\s*\\times\s*10\^\{(-?[0-9]+)\}\$/g, "<i>p</i> = $1 × 10<sup>$2</sup>"],
-    [/\$p\s*([<>=])\s*([0-9.]+)\$/g, "<i>p</i> $1 $2"],
+    [/\$p\s*([<>=])\s*([0-9.]+)\$/g, (_, op, n) => `<i>p</i> ${escHtml(op)} ${n}`],
     [/\$\\text\{OR\}\s*=\s*([0-9.]+)\$/g, "OR = $1"],
     [/\$\\chi\^2\$/g, "χ<sup>2</sup>"],
     [/\$a\^\*\$/g, "<i>a</i>*"],
     [/\$N\s*\\ge\s*([0-9]+)\$/g, "<i>N</i> ≥ $1"],
-    [/\$\\text\{([^}]+)\}\$/g, "$1"],
+    [/\$\\text\{([^}]+)\}\$/g, (_, text) => escHtml(text)],
   ];
   let out = s;
   for (const [re, rep] of rules) out = out.replace(re, rep);
@@ -319,6 +327,12 @@ function renderMarkdown(md) {
       !/^(#{1,4}\s|```|>|[-*+]\s|\d+\.\s|(-{3,}|\*{3,}|_{3,})$|!\[)/.test(lines[i].trim()) &&
       !(lines[i].trim().includes("|") && i + 1 < lines.length && isTableSeparator(lines[i + 1]))
     ) {
+      pLines.push(lines[i].trim());
+      i++;
+    }
+    // A line that looks like a block start but matched no block above (for example "![alt](src) text",
+    // which is not a standalone image) is taken as text. Without this the loop would never advance.
+    if (!pLines.length) {
       pLines.push(lines[i].trim());
       i++;
     }
@@ -594,6 +608,9 @@ function renderArticlePage(article, prevArticle, nextArticle) {
 <html lang="${defaultLang}" data-theme="auto">
 <head>
   <meta charset="utf-8">
+  <!-- Security policy: scripts load only from this site, so inline scripts and javascript: links do not run.
+       Styles and fonts may also come from cdn.jsdelivr.net. When a font version changes, update the integrity values below. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escHtml(titleKo)} · hp5000</title>
   <meta name="description" content="${escHtml(sumKo || sumEn)}">
@@ -614,13 +631,11 @@ function renderArticlePage(article, prevArticle, nextArticle) {
   <meta name="twitter:image" content="${escHtml(ogImageUrl)}">
   <link rel="icon" href="${AVATAR_URL}&s=64">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" integrity="sha384-uR1wgObmx89ZQ4VVXHdzjbDJZ1PvBK01K+E3GebmaBKdZ87qRJvBWPoPbzWeEd5T" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" integrity="sha384-55uQGdclWjXwWY0yHikdtcfcat9pPBqMBCVFIeWjRhvPPUYbpJLhIJegzTcFoh/A" crossorigin="anonymous">
   <link rel="stylesheet" href="../../assets/style.css">
   <link rel="stylesheet" href="../../assets/articles.css">
-  <script>
-    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-  </script>
+  <script src="../../assets/theme-init.js"></script>
   <script src="../../assets/articles-ui.js" defer></script>
 </head>
 <body>

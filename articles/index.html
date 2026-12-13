@@ -2,6 +2,9 @@
 <html lang="en" data-theme="auto">
 <head>
   <meta charset="utf-8">
+  <!-- Security policy: scripts load only from this site, so inline scripts and javascript: links do not run.
+       Styles and fonts may also come from cdn.jsdelivr.net. When a font version changes, update the integrity values below. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Articles · hp5000</title>
   <meta name="description" content="Articles, data experiments, and deep dives by HobbyProgrammer5000 (@meme_n_chaos).">
@@ -16,13 +19,11 @@
   <meta name="twitter:site" content="@meme_n_chaos">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/350819703?v=4&s=64">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" integrity="sha384-uR1wgObmx89ZQ4VVXHdzjbDJZ1PvBK01K+E3GebmaBKdZ87qRJvBWPoPbzWeEd5T" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" integrity="sha384-55uQGdclWjXwWY0yHikdtcfcat9pPBqMBCVFIeWjRhvPPUYbpJLhIJegzTcFoh/A" crossorigin="anonymous">
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/articles.css">
-  <script>
-    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-  </script>
+  <script src="../assets/theme-init.js"></script>
   <script src="../assets/articles-ui.js" defer></script>
 </head>
 <body>
